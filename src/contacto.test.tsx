@@ -171,6 +171,13 @@ describe('formulario activo (aviso aprobado y variables cargadas)', () => {
     expect((document.querySelector('#cd-brief') as HTMLTextAreaElement).value).toBe('otro texto');
   });
 
+  it('la casilla es required nativo (Chromium ignora aria-required en un checkbox) y el form sigue sin validación nativa', async () => {
+    await montar();
+    const casilla = screen.getByRole('checkbox') as HTMLInputElement;
+    expect(casilla.required).toBe(true);
+    expect(casilla.form?.noValidate).toBe(true);
+  });
+
   it('sin consentimiento no envía nada y lo dice', async () => {
     const fetchMock = vi.fn();
     await montar({ fetchImpl: fetchMock });

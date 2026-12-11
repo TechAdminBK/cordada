@@ -60,10 +60,11 @@ export function Contacto({ cfg, brief, onBrief, fetchImpl }: Props) {
     </div>
   );
 
-  // Obligatoriedad: la anuncia aria-required y no el required nativo, porque el form es noValidate
-  // y los mensajes son los de validarContacto; required cambiaría el envío y la pseudo-clase
-  // :invalid. Son obligatorios nombre, email y el consentimiento (lib/contacto.ts); si esa lista
-  // cambia, cambia acá también.
+  // Obligatoriedad: la anuncia aria-required. Son obligatorios nombre, email y el consentimiento
+  // (lib/contacto.ts); si esa lista cambia, cambia acá también. La casilla lleva además required
+  // nativo porque Chromium ignora aria-required en un checkbox nativo (medido en producción con
+  // Accessibility.getFullAXTree). Como el form es noValidate, ese required no bloquea el envío: los
+  // mensajes siguen saliendo de validarContacto. Los campos de texto no lo necesitan.
   return (
     <form className="cd-contacto" onSubmit={enviar} noValidate>
       {campo('nombre', 'Nombre', { autoComplete: 'name', placeholder: 'Tu nombre', 'aria-required': 'true' })}
@@ -90,6 +91,7 @@ export function Contacto({ cfg, brief, onBrief, fetchImpl }: Props) {
           type="checkbox"
           aria-labelledby={`${id}-habeas-txt`}
           aria-required="true"
+          required
           checked={habeas}
           onChange={(e) => setHabeas(e.target.checked)}
           aria-invalid={errores.habeas ? true : undefined}
