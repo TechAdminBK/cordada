@@ -126,6 +126,30 @@ describe('formulario activo (aviso aprobado y variables cargadas)', () => {
     expect(document.querySelector(`a[href="${RESPALDO}"]`)).toBeNull();
   });
 
+  it('la casilla se nombra con la frase del consentimiento, sin el enlace, y tocar el texto la marca', async () => {
+    await montar();
+    const casilla = screen.getByRole('checkbox', { name: 'Autorizo el tratamiento de mis datos según el aviso de privacidad vigente.' }) as HTMLInputElement;
+    expect(casilla.checked).toBe(false);
+    fireEvent.click(screen.getByText('Autorizo el tratamiento de mis datos según el aviso de privacidad vigente.'));
+    expect(casilla.checked).toBe(true);
+  });
+
+  it('anuncia como obligatorios nombre, email y consentimiento, y no los opcionales', async () => {
+    await montar();
+    for (const campo of ['Nombre', 'Email corporativo']) expect(screen.getByLabelText(campo).getAttribute('aria-required')).toBe('true');
+    expect(screen.getByRole('checkbox').getAttribute('aria-required')).toBe('true');
+    for (const campo of ['Empresa', 'Qué cuenta como terminado']) expect(screen.getByLabelText(campo).hasAttribute('aria-required')).toBe(false);
+  });
+
+  it('con error en el consentimiento, la casilla lo referencia y conserva su nombre', async () => {
+    await montar({ fetchImpl: vi.fn() });
+    fireEvent.click(screen.getByRole('button', { name: /Empezar un proyecto/ }));
+    const error = await screen.findByText('Necesario para enviar el formulario.');
+    const casilla = screen.getByRole('checkbox', { name: 'Autorizo el tratamiento de mis datos según el aviso de privacidad vigente.' });
+    expect(casilla.getAttribute('aria-invalid')).toBe('true');
+    expect(casilla.getAttribute('aria-describedby')).toBe(error.id);
+  });
+
   it('el brief del hero y el del formulario son el mismo texto', async () => {
     await montar();
     fireEvent.click(screen.getByRole('button', { name: chipDefs[0].label }));

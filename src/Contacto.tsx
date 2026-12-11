@@ -60,10 +60,14 @@ export function Contacto({ cfg, brief, onBrief, fetchImpl }: Props) {
     </div>
   );
 
+  // Obligatoriedad: la anuncia aria-required y no el required nativo, porque el form es noValidate
+  // y los mensajes son los de validarContacto; required cambiaría el envío y la pseudo-clase
+  // :invalid. Son obligatorios nombre, email y el consentimiento (lib/contacto.ts); si esa lista
+  // cambia, cambia acá también.
   return (
     <form className="cd-contacto" onSubmit={enviar} noValidate>
-      {campo('nombre', 'Nombre', { autoComplete: 'name', placeholder: 'Tu nombre' })}
-      {campo('email', 'Email corporativo', { type: 'email', autoComplete: 'email', placeholder: 'nombre@empresa.com' })}
+      {campo('nombre', 'Nombre', { autoComplete: 'name', placeholder: 'Tu nombre', 'aria-required': 'true' })}
+      {campo('email', 'Email corporativo', { type: 'email', autoComplete: 'email', placeholder: 'nombre@empresa.com', 'aria-required': 'true' })}
       {campo('empresa', 'Empresa', { autoComplete: 'organization', placeholder: 'Nombre de la empresa' })}
       <div className="cd-contacto__campo">
         <label htmlFor={`${id}-brief`}>Qué cuenta como terminado</label>
@@ -78,16 +82,21 @@ export function Contacto({ cfg, brief, onBrief, fetchImpl }: Props) {
         />
         {errores.brief && <p id={`${id}-brief-err`} className="cd-contacto__error" role="alert">{errores.brief}</p>}
       </div>
+      {/* La etiqueta envuelve el enlace «Leer el aviso», así que el nombre que el navegador deriva
+          de ella lo incluía (y en producción salía «on»). aria-labelledby fija el nombre a la frase
+          del consentimiento sola; el label se queda para que tocar el texto marque la casilla. */}
       <label className="cd-contacto__habeas">
         <input
           type="checkbox"
+          aria-labelledby={`${id}-habeas-txt`}
+          aria-required="true"
           checked={habeas}
           onChange={(e) => setHabeas(e.target.checked)}
           aria-invalid={errores.habeas ? true : undefined}
           aria-describedby={errores.habeas ? `${id}-habeas-err` : undefined}
         />
         <span>
-          Autorizo el tratamiento de mis datos según el aviso de privacidad vigente. <a href="/privacidad" target="_blank" rel="noopener">Leer el aviso</a>
+          <span id={`${id}-habeas-txt`}>Autorizo el tratamiento de mis datos según el aviso de privacidad vigente.</span> <a href="/privacidad" target="_blank" rel="noopener">Leer el aviso</a>
         </span>
       </label>
       {errores.habeas && <p id={`${id}-habeas-err`} className="cd-contacto__error" role="alert">{errores.habeas}</p>}
