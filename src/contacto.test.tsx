@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import { AVISO, avisoListo, SECCIONES_OBLIGATORIAS } from './aviso';
 import { chipDefs } from './datos';
+import { validarContacto } from './lib/contacto';
 
 const ENV = { VITE_SUPABASE_URL: 'https://proj.supabase.co', VITE_SUPABASE_ANON_KEY: 'anon-test' };
 const RESPALDO = 'https://www.breakpoint.biz/#empecemos';
@@ -134,11 +135,23 @@ describe('formulario activo (aviso aprobado y variables cargadas)', () => {
     expect(casilla.checked).toBe(true);
   });
 
-  it('anuncia como obligatorios nombre, email y consentimiento, y no los opcionales', async () => {
+  it('anuncia como obligatorios exactamente los campos que validarContacto exige, y no los opcionales', async () => {
+    // La lista sale del validador y no de este test: si un campo pasa a ser obligatorio en
+    // lib/contacto.ts y el formulario no lo anuncia, esto cae.
+    const obligatorios = new Set(Object.keys(validarContacto({ nombre: '', email: '', empresa: '', brief: '', habeas: false, avisoVersion: '' })));
+    expect(obligatorios.size).toBeGreaterThan(0);
     await montar();
-    for (const campo of ['Nombre', 'Email corporativo']) expect(screen.getByLabelText(campo).getAttribute('aria-required')).toBe('true');
-    expect(screen.getByRole('checkbox').getAttribute('aria-required')).toBe('true');
-    for (const campo of ['Empresa', 'Qué cuenta como terminado']) expect(screen.getByLabelText(campo).hasAttribute('aria-required')).toBe(false);
+    const control: Record<string, () => HTMLElement> = {
+      nombre: () => screen.getByLabelText('Nombre'),
+      email: () => screen.getByLabelText('Email corporativo'),
+      empresa: () => screen.getByLabelText('Empresa'),
+      brief: () => screen.getByLabelText('Qué cuenta como terminado'),
+      habeas: () => screen.getByRole('checkbox'),
+    };
+    for (const clave of obligatorios) expect(control, `el formulario no tiene control para ${clave}`).toHaveProperty(clave);
+    for (const [clave, el] of Object.entries(control)) {
+      expect(el().getAttribute('aria-required'), clave).toBe(obligatorios.has(clave) ? 'true' : null);
+    }
   });
 
   it('con error en el consentimiento, la casilla lo referencia y conserva su nombre', async () => {
