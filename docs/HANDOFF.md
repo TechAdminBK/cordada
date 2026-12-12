@@ -14,7 +14,7 @@ Lo último fue dejar la cabecera fija solo en escritorio (desde 1040 px de ancho
 - **Ramas locales ya contenidas en `main`, sin borrar**: `feat/posicionamiento`, `feat/main-landmark`, `feat/ingles-y-cabecera`, `feat/contacto`, `feat/contacto-integrado`, `feat/aviso-aprobado`, `feat/cabecera-escritorio`. Gustavo termina la limpieza en la máquina local.
 - **Deploy**: Vercel, proyecto `breakpoint1/cordada`, último commit `e66d381`, verde. Variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` cargadas en Production.
 - **Aviso de privacidad**: `cordada-v1`, aprobado por Gustavo el 24-nov-2026, texto congelado (`src/aviso.ts`). En `/en` el formulario no se muestra: queda el botón hacia el formulario de Break Point.
-- **De Gustavo**: descartar el lead de prueba `prueba-cordada@example.com` en el panel de Arcus; borrar el repo personal `gustavovivasmarquez-ship-it/cordada`.
+- **De Gustavo**: descartar el lead de prueba `prueba-cordada@example.com` en el panel de Arcus.
 - **Esperando decisión**: propuesta C8 (camino para borrar un lead) y si se corrige el texto del aviso como `cordada-v2` (ítem 8 del plan).
 - **Sin verificar**: un envío válido real posterior a las reglas nuevas de la tabla de contactos (policy y trigger aplicados en la base de Arcus después del envío de prueba).
 - **Avisos de `consistencia-docs.mjs`**: no existe `~/.claude/kb/cordada.md`; el chequeo de lanzamientos no escaneó nada (no hubo lanzamientos de `equipo.mjs`: la `gh` de la máquina no ve TechAdminBK y el repo no está registrado en `kb/equipo-repos.json`).

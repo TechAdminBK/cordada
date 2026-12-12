@@ -17,7 +17,6 @@ Pendiente de esta landing. Lo cerrado vive en `docs/CERRADO-cordada.md`; el deta
 ## Cables de Gustavo
 
 - **Marcar como descartado el lead de prueba** «Prueba de envio (descartar)» (`prueba-cordada@example.com`, 24-nov-2026) en `arcus.breakpoint.biz/admin` → Leads. El panel no tiene forma de borrarlo (propuesta C8).
-- **Borrar el repo personal `gustavovivasmarquez-ship-it/cordada`**, que quedó sin uso.
 
 ## Bloqueado
 
