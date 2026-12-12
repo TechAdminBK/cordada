@@ -70,6 +70,14 @@ describe('la página /demo', () => {
     expect(landing.match(/id="empezar"/g)).toHaveLength(1);
   });
 
+  // Es el orden en que se ve en el celular: la hoja de estilos no puede reordenar por su cuenta.
+  it('el orden del HTML es volver, CTA y mensaje, y el CSS no usa order', () => {
+    const lugares = ['cd-demo__volver', 'cd-btn', '<h1'].map((s) => html.indexOf(s));
+    expect(lugares).not.toContain(-1);
+    expect(lugares).toEqual([...lugares].sort((a, b) => a - b));
+    expect(leer('src/demo.css')).not.toMatch(/(^|[\s;{])order\s*:/);
+  });
+
   it('es la misma con barra final, con index.html y con el formulario activo', () => {
     for (const ruta of ['/demo/', '/demo/index.html']) expect(render(ruta, {})).toBe(html);
     expect(render('/demo', ENV)).toBe(html);
