@@ -14,6 +14,10 @@ Pendiente de esta landing. Lo cerrado vive en `docs/CERRADO-cordada.md`; el deta
 6. **La cabecera fija y el chequeo de idioma se prueban por texto, no por comportamiento.** Ancla: `src/ingles.test.tsx:150`. Premisa: el test de C6 mira la regla CSS como cadena, y el de «sin palabras en español» quita las etiquetas antes de mirar, así que no ve atributos. Salida: un test que mida la cabecera tras hacer scroll, y el chequeo de idioma con atributos incluidos. Prioridad baja.
 7. **El texto del aviso dice «el formulario de contacto de esta página» en «Qué datos recibimos».** Ancla: `src/aviso.ts:15`. Premisa: la página del aviso no tiene formulario; el texto está aprobado y congelado como `cordada-v1`. Salida: Gustavo decide si se corrige, y en ese caso sale como `cordada-v2`. Prioridad baja.
 
+## Mockups
+
+- **Panel de control (Cordada en vivo), v7.** Aprobado por Gustavo el 12-dic-2026: «queda aprobado». Archivo: `docs/mockups/cordada-en-vivo-v7.html`; publicado también en https://claude.ai/artifact/2dopgYj2by8hHzBGbk6h4e. Manda sobre las versiones anteriores de esa carpeta. Definiciones: pedidos a la izquierda con su origen, flujos ordenados de agentes a la derecha, capas técnicas sin marcas, producto facturador al final, sin fondo negro, clientes 55% grandes y 45% medianas de seis países.
+
 ## Cables de Gustavo
 
 - **Marcar como descartado el lead de prueba** «Prueba de envio (descartar)» (`prueba-cordada@example.com`, 24-nov-2026) en `arcus.breakpoint.biz/admin` → Leads. El panel no tiene forma de borrarlo (propuesta C8).
