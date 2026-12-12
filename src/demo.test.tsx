@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { StrictMode } from 'react';
-import { cleanup, render as montar } from '@testing-library/react';
+import { cleanup, render as montar, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App, RUTA_DEMO } from './App';
 import { render } from './entry-server';
@@ -70,12 +70,25 @@ describe('la página /demo', () => {
     expect(landing.match(/id="empezar"/g)).toHaveLength(1);
   });
 
-  // Es el orden en que se ve en el celular: la hoja de estilos no puede reordenar por su cuenta.
-  it('el orden del HTML es volver, CTA y mensaje, y el CSS no usa order', () => {
-    const lugares = ['cd-demo__volver', 'cd-btn', '<h1'].map((s) => html.indexOf(s));
+  // El orden de lectura es el que se ve, en todos los anchos: la hoja de estilos no reubica piezas.
+  it('el orden del HTML es volver, mensaje y CTA, y el CSS no lo cambia', () => {
+    const lugares = ['cd-demo__volver"', '<h1', 'cd-btn'].map((s) => html.indexOf(s));
     expect(lugares).not.toContain(-1);
     expect(lugares).toEqual([...lugares].sort((a, b) => a - b));
-    expect(leer('src/demo.css')).not.toMatch(/(^|[\s;{])order\s*:/);
+    const css = leer('src/demo.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toContain('.cd-demo__barra');
+    // Lo único admitido es que el CTA, que va último, ocupe todo el ancho de su fila.
+    const reubican = css.match(/(?<![\w-])(order|grid-(area|row|column)(-start|-end)?|grid-template-areas|grid-auto-flow|flex-direction|flex-flow|direction)\s*:[^;}]*/g) ?? [];
+    expect(reubican).toEqual(['flex-direction: column', 'grid-column: 1 / -1']);
+    expect(css).toMatch(/\.cd-btn \{ grid-column: 1 \/ -1;/);
+  });
+
+  it('el enlace de vuelta conserva su nombre aunque en el celular se vea solo la flecha', () => {
+    montar(<App ruta="/demo" env={{}} />);
+    expect(screen.getByRole('link', { name: 'Volver a Cordada' }).getAttribute('href')).toBe('/');
+    const regla = /\.cd-demo__volver-texto \{([^}]*)\}/.exec(leer('src/demo.css'))?.[1] ?? '';
+    expect(regla).toContain('clip-path');
+    expect(regla).not.toMatch(/display|visibility/);
   });
 
   it('es la misma con barra final, con index.html y con el formulario activo', () => {

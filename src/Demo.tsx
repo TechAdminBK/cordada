@@ -15,13 +15,14 @@ export function Demo() {
   return (
     <div className="cd-demo">
       <header className="cd-demo__barra">
-        <a href="/" className="cd-demo__volver">← Volver a Cordada</a>
-        {/* A la sección final de la landing, la misma a la que lleva el botón de su menú. */}
-        <a href="/#empezar" className="cd-btn" style={BOTON}>{'Empezar un proyecto '}<span aria-hidden="true" style={PUNTO}></span></a>
+        {/* En el celular queda a la vista solo la flecha: el texto sigue siendo el nombre del enlace. */}
+        <a href="/" className="cd-demo__volver"><span aria-hidden="true">←</span><span className="cd-demo__volver-texto">Volver a Cordada</span></a>
         <div className="cd-demo__mensaje">
           <h1>Navegando el panel de control de Cordada</h1>
           <p>Demo con empresas y datos de ejemplo</p>
         </div>
+        {/* A la sección final de la landing, la misma a la que lleva el botón de su menú. */}
+        <a href="/#empezar" className="cd-btn" style={BOTON}>{'Empezar un proyecto '}<span aria-hidden="true" style={PUNTO}></span></a>
       </header>
       <main className="cd-demo__panel">
         <iframe src="/demo/panel.html" title="Panel de control de Cordada" allow="fullscreen" allowFullScreen />
