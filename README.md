@@ -32,18 +32,21 @@ apagado no la escribe y `/privacidad` responde 404.
 
 ## Demo del panel
 
-`/demo` (`src/Demo.tsx`) muestra el panel de control navegable, con el mensaje «Navegando el panel de control de
-Cordada» y el botón **Empezar un proyecto**, que lleva a la sección de contacto de la landing. Está solo en español,
-como el panel, y el build la escribe siempre, con o sin formulario.
+`/demo` y, en inglés, `/en/demo` (`src/Demo.tsx`) muestran el panel de control navegable, con un mensaje y el botón
+**Empezar un proyecto**, que lleva a la sección de contacto de la landing en el mismo idioma. La solapa **Demo** de cada
+versión de la landing enlaza a la suya. El build escribe las dos siempre, con o sin formulario.
 
-El panel es `public/demo/panel.html` y tampoco se edita a mano: sale del mockup aprobado,
-`docs/mockups/cordada-en-vivo-v8.html`. Para regenerarlo:
+Los paneles son `public/demo/panel.html` y `public/demo/panel-en.html`, y tampoco se editan a mano: el español sale del
+mockup aprobado, `docs/mockups/cordada-en-vivo-v9.html`, y el inglés es el mismo archivo con los textos traducidos por
+`scripts/demo-en.mjs`. Para regenerar los dos:
 
 ```bash
 node scripts/generar-demo.mjs
 ```
 
-Falla si el mockup ya no trae alguno de los textos que reemplaza, y un test falla si el archivo quedó desactualizado.
+Falla si el mockup ya no trae alguno de los textos que reemplaza o traduce, y un test falla si un panel quedó
+desactualizado. Si el mockup suma un texto, se agrega su traducción en `scripts/demo-en.mjs`. Si cambia el encabezado,
+hay que volver a medir en qué anchos no entra el nombre del logo (los tramos de cada idioma, en `scripts/generar-demo.mjs`).
 
 ## Cambiar la landing
 

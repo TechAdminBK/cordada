@@ -2,9 +2,9 @@
 // renderiza cada página y escribe el HTML con todo el texto dentro del #root, para que buscadores y
 // rastreadores de IA la lean sin ejecutar JavaScript. Sin esto el HTML inicial traía 0 palabras.
 //
-// Escribe siempre tres páginas. Las dos de la landing, / (español) y /en (inglés), cada una con su
-// título, descripción, canonical, imagen y los hreflang que las enlazan entre sí; y /demo, la del
-// panel navegable, solo en español y sin hreflang. Con el formulario de contacto activo escribe
+// Escribe siempre cuatro páginas: las dos de la landing, / (español) y /en (inglés), y las dos del panel
+// navegable, /demo y /en/demo. Cada una lleva su título, descripción, canonical, imagen y los hreflang
+// que la enlazan con la misma página en el otro idioma. Con el formulario de contacto activo escribe
 // además /privacidad (el aviso que el formulario enlaza); apagado no la escribe, y esa URL da 404.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -54,10 +54,11 @@ export const PAGINA_AVISO = {
   sinAlternas: true,
 };
 
-// La página de la demo. Se escribe siempre, pero no está en PAGINAS porque esas son las versiones de
-// idioma de la landing, enlazadas por hreflang, y la demo existe solo en español. dist/demo/ ya
-// trae el panel.html que Vite copió de public/: acá se agrega el index.html al lado.
+// Las páginas de la demo. Se escriben siempre, pero no están en PAGINAS porque esas son las versiones
+// de idioma de la landing: las de la demo son alternas entre sí, no de la landing. dist/demo/ ya trae
+// los dos paneles que Vite copió de public/: acá se agrega el index.html al lado.
 export const RUTA_DEMO = '/demo';
+export const RUTA_DEMO_EN = '/en/demo';
 export const PAGINA_DEMO = {
   lang: 'es',
   locale: 'es_AR',
@@ -65,17 +66,25 @@ export const PAGINA_DEMO = {
   description: 'Navegá el panel de control de Cordada: pedidos que entran, la compuerta que los ordena y los agentes que los llevan hasta el producto. Demo con empresas y datos de ejemplo.',
   imagen: '/og-cordada.png',
   alt: 'Cordada — Tu agente entregó más código del que podés revisar.',
-  sinAlternas: true,
+};
+export const PAGINA_DEMO_EN = {
+  lang: 'en',
+  locale: 'en_US',
+  title: 'Control panel demo — Cordada',
+  description: 'Explore the Cordada control panel: requests coming in, the gate that sorts them and the agents that carry them through to the product. Demo with sample companies and data.',
+  imagen: '/og-cordada-en.png',
+  alt: 'Cordada — Your agent shipped more code than you can review.',
 };
 
-const SUELTAS = { [RUTA_AVISO]: PAGINA_AVISO, [RUTA_DEMO]: PAGINA_DEMO };
+const DEMOS = { [RUTA_DEMO]: PAGINA_DEMO, [RUTA_DEMO_EN]: PAGINA_DEMO_EN };
+const SUELTAS = { [RUTA_AVISO]: PAGINA_AVISO, ...DEMOS };
 const datosDe = (ruta) => SUELTAS[ruta] ?? PAGINAS[ruta];
 
 // Qué páginas escribe el prerender. La decisión del formulario no se toma acá: llega del mismo
 // candado que usa la app (formularioActivo, de src/entry-server.tsx), para que el HTML escrito y
 // lo que el navegador hidrata salgan de una sola respuesta. Solo un `true` explícito suma el aviso.
 export function rutasAEscribir(formularioActivo) {
-  const siempre = [RUTA_DEMO, ...Object.keys(PAGINAS)];
+  const siempre = [...Object.keys(DEMOS), ...Object.keys(PAGINAS)];
   return formularioActivo === true ? [RUTA_AVISO, ...siempre] : siempre;
 }
 
@@ -84,12 +93,14 @@ export class ErrorPrerender extends Error {}
 const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const urlDe = (ruta) => `${URL_SITIO}${ruta}`;
 
-// Los hreflang van en las dos páginas de la landing y son recíprocos; x-default apunta al español.
-export function hreflang() {
+// Los hreflang van en las dos versiones de cada página y son recíprocos; x-default apunta al español.
+// Sin ruta, o con una de la landing, son los de la landing.
+export function hreflang(ruta = '/') {
+  const [es, en] = ruta in DEMOS ? [RUTA_DEMO, RUTA_DEMO_EN] : ['/', '/en'];
   return [
-    `<link rel="alternate" hreflang="es" href="${urlDe('/')}" />`,
-    `<link rel="alternate" hreflang="en" href="${urlDe('/en')}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${urlDe('/')}" />`,
+    `<link rel="alternate" hreflang="es" href="${urlDe(es)}" />`,
+    `<link rel="alternate" hreflang="en" href="${urlDe(en)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${urlDe(es)}" />`,
   ];
 }
 
@@ -121,7 +132,7 @@ export function conCabecera(plantilla, ruta) {
   }
   if (/hreflang=/.test(out)) throw new ErrorPrerender('index.html no debe traer hreflang: los pone el prerender');
   if (p.sinAlternas) return out;
-  return out.replace('</head>', () => `  ${hreflang().join('\n    ')}\n  </head>`);
+  return out.replace('</head>', () => `  ${hreflang(ruta).join('\n    ')}\n  </head>`);
 }
 
 // Reemplaza el root vacío del index.html que construyó Vite; el <head> y los <script> quedan igual.

@@ -68,6 +68,8 @@ export type Vista = {
   t: (s: string) => string;
   /** Enlace a la otra versión de idioma. */
   idioma: { href: string; codigo: string; label: string };
+  /** Ruta de la demo del panel en el idioma de la página. */
+  demo: string;
   accent: string;
   brief: string;
   onBrief: (e: ChangeEvent<HTMLTextAreaElement>) => void;

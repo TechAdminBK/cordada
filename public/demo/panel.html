@@ -135,7 +135,8 @@ footer{background:#fff;border-top:2px solid var(--ink);padding:12px clamp(16px,3
 #team button:hover strong{color:var(--violet)}
 #team [aria-pressed=true] strong{background:var(--ink);color:#fff!important;padding:0 10px}
 #team small{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.note{margin:7px 0 0;font-size:13px;color:#6b6a80}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;margin-top:5px}.note{margin:0;font-size:13px;color:#6b6a80}
+#vel{display:flex;align-items:center;gap:2px;flex:none}#vel span{font-size:14px;font-weight:600;margin-right:6px}#vel button{min-width:44px;min-height:36px;border-radius:99px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}#vel button:hover{background:var(--pale)}#vel [aria-pressed=true]{background:var(--ink)!important;color:#fff}
 #nogl{position:fixed;inset:40% 16px auto;text-align:center;display:none}
 @media(max-width:820px){
  header{padding:12px 16px}.brand{font-size:15px;gap:9px}.acts{gap:6px}.acts button{padding:0 12px;font-size:14px}#full,.lg{display:none}
@@ -149,7 +150,7 @@ footer{background:#fff;border-top:2px solid var(--ink);padding:12px clamp(16px,3
  h1{max-width:none;font-size:clamp(25px,6.9vw,44px)}#work{height:176px;font-size:clamp(10.5px,2.85vw,12.5px);line-height:1.6;padding:11px 14px;width:calc(100% - 8px)}#work b{font-size:16px;margin-bottom:5px}
  footer{border:0;padding-top:4px}
  #team{display:flex;overflow-x:auto;gap:20px;pointer-events:auto;scrollbar-width:none}
- #team button{flex:0 0 112px}#team canvas{height:24px}#team small{display:none}.note{margin-top:2px}
+ #team button{flex:0 0 112px}#team canvas{height:24px}#team small{display:none}.pie{flex-direction:column-reverse;align-items:stretch;margin-top:2px}#vel{justify-content:space-between}#vel button{flex:1;min-height:40px}
  #labels span{font-size:12.5px;line-height:22px;padding:0 8px}
  #labels span:not(.on,.z,.e,.r.p){visibility:hidden}
  h1{min-height:2em}
@@ -175,7 +176,7 @@ footer{background:#fff;border-top:2px solid var(--ink);padding:12px clamp(16px,3
 <div>
 <div class="mid"><h1 id="h" aria-live="polite">Entran pedidos, <em>sale un producto</em></h1></div>
 <footer><div id="work"></div><div id="team" role="group" aria-label="Agentes, en el orden en que trabajan"></div>
-<p class="note">Demo con empresas y datos de ejemplo. Tocá un pedido, un hilo, un bloque o una empresa para ver su camino.</p></footer>
+<div class="pie"><p class="note">Demo con empresas y datos de ejemplo. Tocá un pedido, un hilo, un bloque o una empresa para ver su camino.</p><div id="vel" role="group" aria-label="Velocidad de la animación"><span aria-hidden="true">Velocidad</span><button data-v="0.5">0,5×</button><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div></div></footer>
 </div>
 </main>
 <div id="cliP" role="group" aria-label="Elegir una empresa"></div>
@@ -687,6 +688,8 @@ let done=0,minor=4,fresh=-1;
 let ev=-1,next=24,said='';
 const say=(a,b)=>{if(said===a+b)return;said=a+b;const e=document.createElement('em');e.textContent=b;$('h').replaceChildren(a+' ',e)};
 function fault(){if(ev>=0)return;ev=0;closeAg();endRoute();$('err').disabled=true;auto=true;show(0,REQ);if(paused)toggle()}
+let vel=1;const velB=[...$('vel').querySelectorAll('button')],setVel=v=>{vel=v;velB.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));try{localStorage.setItem('cordada-velocidad',v)}catch(e){}};
+velB.forEach(b=>b.onclick=()=>{setVel(+b.dataset.v);if(paused)toggle()});{let g=1;try{g=+localStorage.getItem('cordada-velocidad')||1}catch(e){}setVel(velB.some(b=>+b.dataset.v===g)?g:1)}
 function toggle(){paused=!paused;$('pause').textContent=paused?'Seguir':'Pausar'}
 $('err').onclick=fault;$('pause').onclick=toggle;$('pause').textContent=paused?'Seguir':'Pausar';
 if(document.fullscreenEnabled)$('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>$('full').remove())};else $('full').remove();
@@ -701,7 +704,7 @@ const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n
 const hid=b=>b.i<7?b.i!==1:b.i-7!==sel;
 const FA=A.flat(),FD=D.flat(),FC=PC.flatMap(hex),FG=G.flat(),FK=COL.flatMap(hex),pact=new Float32Array(7);gl.enable(gl.DEPTH_TEST);
 function frame(now){
- const raw=Math.min(.1,(now-prev)/1000);prev=now;const dt=paused?0:raw;T+=dt;
+ const raw=Math.min(.1,(now-prev)/1000);prev=now;const dt=paused?0:raw*vel;T+=dt;
  const quiet=cmpOn||cur>=0;let sized=false;if(quiet)slow=0;if(++frames>30&&!document.hidden&&!quiet){slow=raw>.034?slow+1:Math.max(0,slow-1);if(slow>40&&q>.55){q*=.82;slow=0}}
  const r0=Math.min(devicePixelRatio||1,1.75)*q,w=Math.max(2,Math.round(innerWidth*r0)),h=Math.max(2,Math.round(innerHeight*r0));if(w!==W||h!==H){sized=true;W=cv.width=w;H=cv.height=h}
  if(innerWidth!==lw||innerHeight!==lh||frames%60===0){lw=innerWidth;lh=innerHeight;area=[document.querySelector('header').getBoundingClientRect().bottom,innerWidth<=820?document.querySelector('.mid').getBoundingClientRect().top:$('h').getBoundingClientRect().top+8]}
@@ -743,8 +746,8 @@ function frame(now){
  {const p=pr(port?[5.45,.4,0]:[PX,.4,0]),k=PT/p[2],z=port?clamp(innerWidth/390,.9,1.5):k/89,pop=fresh>0&&T-fresh<1?1+.1*Math.sin((T-fresh)*Math.PI*3)*(1-(T-fresh)):1,a=ss(4.6,5.6,rev)*(route&&!route.done?1-ss(0,.35,route.t):1),rp=route&&route.done?clamp((route.t-RT)/.7):1,pz=rp<1?1-Math.exp(-rp*6)*Math.cos(rp*11):1;
   app.style.opacity=a;app.style.transform=`translate(${(p[0]*innerWidth).toFixed(1)}px,${((1-p[1])*innerHeight).toFixed(1)}px) perspective(1000px) rotateY(${(-yaw*46*(port?.2:1)).toFixed(2)}deg) rotateX(${(pit*12).toFixed(2)}deg) scale(${(z*pop*Math.max(.01,pz)*(.7+.3*a)).toFixed(3)})`;
   if(hold<.3&&dt&&rev>6)bill(T);app.classList.toggle('new2',fresh>0);$('ver').textContent='2.'+minor}
- picker=(x,y)=>pick(x,y,pr,PT);routeTick(dt);if(cmpOn){cmpTick(raw*(paused?0:1));if(!sized){requestAnimationFrame(frame);return}}
- if(cur>=0){fabTick(raw*(paused?0:1),raw);if(age>.5&&!sized){requestAnimationFrame(frame);return}}
+ picker=(x,y)=>pick(x,y,pr,PT);routeTick(dt);if(cmpOn){cmpTick(dt);if(!sized){requestAnimationFrame(frame);return}}
+ if(cur>=0){fabTick(dt,raw);if(age>.5&&!sized){requestAnimationFrame(frame);return}}
  /* dibujo */
  gl.viewport(0,0,W,H);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.disable(gl.DEPTH_TEST);gl.useProgram(pBg.p);gl.uniform3f(pBg.u.disc,g[0]*W+(port?0:R),g[1]*H-(port?R:0),R);gl.uniform2f(pBg.u.res,W,H);gl.uniform1f(pBg.u.T,T);gl.uniform1f(pBg.u.un,un);gl.bindVertexArray(none);gl.drawArrays(gl.TRIANGLES,0,3);

@@ -14,5 +14,14 @@
   </url>
   <url>
     <loc>https://cordada.breakpoint.biz/demo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cordada.breakpoint.biz/demo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cordada.breakpoint.biz/en/demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cordada.breakpoint.biz/demo" />
+  </url>
+  <url>
+    <loc>https://cordada.breakpoint.biz/en/demo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cordada.breakpoint.biz/demo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://cordada.breakpoint.biz/en/demo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cordada.breakpoint.biz/demo" />
   </url>
 </urlset>

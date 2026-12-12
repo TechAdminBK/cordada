@@ -23,9 +23,9 @@ const SALIDA = join(RAIZ, 'src', 'generated');
 
 const BREAKPOINT = 'https://breakpoint.biz';
 const VOLVER_NAV = `<a href="${BREAKPOINT}" style="color: #4A4A46; text-decoration: none">Volver a Break Point</a>`;
-// El destino está solo en español (ver src/Demo.tsx): hreflang lo dice también desde /en. No lleva
-// lang porque el texto del enlace sí está en el idioma de cada página.
-const DEMO_NAV = `<a href="/demo" hreflang="es" style="color: #4A4A46; text-decoration: none">Demo</a>`;
+// El destino lo pasa la app: cada idioma enlaza a la demo en el suyo (/demo o /en/demo), por eso el
+// enlace no lleva hreflang.
+const DEMO_NAV = `<a href="{{demo}}" style="color: #4A4A46; text-decoration: none">Demo</a>`;
 const VOLVER_PIE = `<a href="${BREAKPOINT}" style="color: #0F1020; font-weight: 600; text-decoration: none">Volver a Break Point</a>`;
 
 // El diseño deja el botón "Empezar un proyecto" con un destino de relleno. El destino real lo
@@ -273,7 +273,7 @@ import type { Vista } from '../datos';
 // no están en los tipos de React, por eso pasan por este molde.
 const css = (o: Record<string, string>) => o as CSSProperties;
 
-export function Landing({ t, idioma, accent, brief, onBrief, chips, route, gate, pieces, stats, rules, contacto }: Vista) {
+export function Landing({ t, idioma, demo, accent, brief, onBrief, chips, route, gate, pieces, stats, rules, contacto }: Vista) {
   return (
 ${jsx}
   );

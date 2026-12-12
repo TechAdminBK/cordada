@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error: módulo .mjs sin tipos; se prueba su comportamiento
 import { aJsx, conBreakPoint, conCabeceraFija, conDemo, conIdioma, conMain, construir, leerTemplate, partes } from '../scripts/generar-landing.mjs';
 // @ts-expect-error: módulo .mjs sin tipos; se prueba su comportamiento
-import { conCabecera, PAGINA_AVISO, PAGINAS, RUTA_AVISO, RUTA_DEMO, rutasAEscribir, URL_SITIO } from '../scripts/prerender.mjs';
+import { conCabecera, PAGINA_AVISO, PAGINAS, RUTA_AVISO, RUTA_DEMO, RUTA_DEMO_EN, rutasAEscribir, URL_SITIO } from '../scripts/prerender.mjs';
 
 const RAIZ = join(__dirname, '..');
 const ENV = { VITE_SUPABASE_URL: 'https://proj.supabase.co', VITE_SUPABASE_ANON_KEY: 'anon-test' };
@@ -173,9 +173,9 @@ describe('(c) formulario activo en español', () => {
 });
 
 describe('(d) el prerender escribe /privacidad solo con el formulario activo', () => {
-  it('rutasAEscribir: apagado, las tres páginas de siempre (la demo y los dos idiomas); activo, además el aviso', () => {
+  it('rutasAEscribir: apagado, las cuatro páginas de siempre (la demo y la landing, en los dos idiomas); activo, además el aviso', () => {
     expect(Object.keys(PAGINAS)).toEqual(['/en', '/']);
-    const base = [RUTA_DEMO, ...Object.keys(PAGINAS)];
+    const base = [RUTA_DEMO, RUTA_DEMO_EN, ...Object.keys(PAGINAS)];
     expect(rutasAEscribir(false)).toEqual(base);
     expect(rutasAEscribir(true)).toEqual([RUTA_AVISO, ...base]);
     // Solo un true explícito suma el aviso: una respuesta rara del build no publica texto legal.
@@ -230,8 +230,11 @@ describe('el HTML con el formulario apagado es el que está publicado', () => {
     // Actualizadas a propósito el 12-dic-2026: el menú sumó el enlace "Demo". Se comprobó que
     // quitando ese enlace el HTML vuelve a las huellas anteriores (303f6cd45b67389a y
     // e76dad5b2678a441), o sea que es la única diferencia.
-    ['/', 'ccf9829ae3cb5d55'],
-    ['/en', '969e8ced2aae185a'],
+    // Actualizadas a propósito el 12-dic-2026: la solapa "Demo" perdió el hreflang y en /en va a /en/demo.
+    // Se comprobó que con el enlace de antes el HTML vuelve a las huellas anteriores (ccf9829ae3cb5d55 y
+    // 969e8ced2aae185a), o sea que es la única diferencia.
+    ['/', 'b29879f52b22d75f'],
+    ['/en', '5caf9bf89a612a95'],
   ])('%s conserva su huella', async (ruta, huella) => {
     const { createHash } = await import('node:crypto');
     const { render } = await import('./entry-server');

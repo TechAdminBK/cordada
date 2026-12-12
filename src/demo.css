@@ -1,5 +1,5 @@
-/* Página /demo. No viene del diseño: toma la cabecera de la landing (blanco, tinta, Archivo) y le
-   deja al panel todo el alto que sobra. La página no tiene scroll propio: lo que se desplaza es el
+/* Páginas /demo y /en/demo. No vienen del diseño: toman la cabecera de la landing (blanco, tinta, Archivo) y le
+   dejan al panel todo el alto que sobra. No tienen scroll propio: lo que se desplaza es el
    panel, dentro de su iframe. */
 
 .cd-demo {

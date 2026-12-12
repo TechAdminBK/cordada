@@ -7,7 +7,7 @@ import type { Vista } from '../datos';
 // no están en los tipos de React, por eso pasan por este molde.
 const css = (o: Record<string, string>) => o as CSSProperties;
 
-export function Landing({ t, idioma, accent, brief, onBrief, chips, route, gate, pieces, stats, rules, contacto }: Vista) {
+export function Landing({ t, idioma, demo, accent, brief, onBrief, chips, route, gate, pieces, stats, rules, contacto }: Vista) {
   return (
       <div className="cd-pagina" style={css({ minHeight: "100vh", background: "#FFFFFF", color: "#0F1020", fontFamily: "'Archivo', system-ui, sans-serif", fontSize: "16px", lineHeight: "1.6", WebkitFontSmoothing: "antialiased" })}>
         {" "}
@@ -55,7 +55,7 @@ export function Landing({ t, idioma, accent, brief, onBrief, chips, route, gate,
                 {t("Reglas")}
               </a>
               {" "}
-              <a href="/demo" hrefLang="es" style={css({ color: "#4A4A46", textDecoration: "none" })}>
+              <a href={demo} style={css({ color: "#4A4A46", textDecoration: "none" })}>
                 {t("Demo")}
               </a>
               {" "}
