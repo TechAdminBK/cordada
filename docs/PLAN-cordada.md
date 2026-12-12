@@ -16,7 +16,7 @@ Pendiente de esta landing. Lo cerrado vive en `docs/CERRADO-cordada.md`; el deta
 
 ## Mockups
 
-- **Panel de control (Cordada en vivo), v7.** Aprobado por Gustavo el 12-dic-2026: «queda aprobado». Archivo: `docs/mockups/cordada-en-vivo-v7.html`; publicado también en https://claude.ai/artifact/2dopgYj2by8hHzBGbk6h4e. Manda sobre las versiones anteriores de esa carpeta. Definiciones: pedidos a la izquierda con su origen, flujos ordenados de agentes a la derecha, capas técnicas sin marcas, producto facturador al final, sin fondo negro, clientes 55% grandes y 45% medianas de seis países.
+- **Panel de control (Cordada en vivo), v8.** La v7 la aprobó Gustavo el 12-dic-2026: «queda aprobado». La v8 es esa misma con un solo cambio pedido por él ese día: «saca el nombre de los paises». Archivo: `docs/mockups/cordada-en-vivo-v8.html`; publicado también en https://claude.ai/artifact/2dopgYj2by8hHzBGbk6h4e. Manda sobre las versiones anteriores de esa carpeta. Definiciones: pedidos a la izquierda con su origen, flujos ordenados de agentes a la derecha, capas técnicas sin marcas, producto facturador al final, sin fondo negro, clientes 55% grandes y 45% medianas en seis países, sin nombrarlos.
 
 ## Cables de Gustavo
 
