@@ -10,4 +10,4 @@ Medido en producción. Orden por impacto.
 
 ## Panel de agentes en vivo (pedido de Gustavo, 11-dic-2026)
 
-- **C9. Panel de control real, con datos de verdad.** El mockup está aprobado por Gustavo («queda aprobado», 12-dic-2026; vigente la v8; archivo y criterios en la sección Mockups del plan) y publicado como demo en `/demo`. Falta para construirlo: decidir de dónde salen los datos reales (bitácora, pasajes, git, despliegues) y dónde vive. La comparación con una fábrica tradicional usa supuestos de ejemplo: antes de presentarla como argumento hay que reemplazarlos por datos medidos.
+- **C9. Panel de control real, con datos de verdad.** El mockup está aprobado por Gustavo («queda aprobado», 12-dic-2026; vigente la v9; archivo y criterios en la sección Mockups del plan) y publicado como demo en `/demo`. Falta para construirlo: decidir de dónde salen los datos reales (bitácora, pasajes, git, despliegues) y dónde vive. La comparación con una fábrica tradicional usa supuestos de ejemplo: antes de presentarla como argumento hay que reemplazarlos por datos medidos.
