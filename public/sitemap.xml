@@ -12,4 +12,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://cordada.breakpoint.biz/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cordada.breakpoint.biz/" />
   </url>
+  <url>
+    <loc>https://cordada.breakpoint.biz/demo</loc>
+  </url>
 </urlset>

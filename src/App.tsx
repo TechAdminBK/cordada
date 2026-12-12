@@ -4,6 +4,7 @@ import { ACENTO, CHIP_ELEGIDO, chipDefs, gate, pieces, route, rules, stats, type
 import { chipDefsEn, gateEn, piecesEn, routeEn, rulesEn, statsEn, traducir } from './en';
 import { avisoListo } from './aviso';
 import { Contacto } from './Contacto';
+import { Demo } from './Demo';
 import { Privacidad } from './Privacidad';
 import { configDeContacto } from './lib/contacto';
 
@@ -23,6 +24,8 @@ const CONTENIDO = {
 // Mientras el formulario propio no esté activo, el botón lleva al formulario de Break Point.
 export const CONTACTO_RESPALDO = 'https://www.breakpoint.biz/#empecemos';
 export const RUTA_AVISO = '/privacidad';
+// La demo del panel. A diferencia del aviso, existe siempre: no depende del formulario.
+export const RUTA_DEMO = '/demo';
 
 /**
  * El candado del formulario de contacto, en un solo lugar: lo usan la app, el prerender
@@ -43,6 +46,7 @@ export function contactoActivo(lang: Lang, env: Record<string, unknown>): { url:
 }
 
 // /privacidad, /privacidad/ y /privacidad/index.html son la misma página: el host sirve las tres.
+// Lo mismo vale para /demo.
 const sinBarraFinal = (ruta: string) => ruta.replace(/\/index\.html$/, '').replace(/\/+$/, '');
 
 type Props = {
@@ -69,6 +73,7 @@ export function App({ ruta, lang, env = import.meta.env, fetchImpl }: Props) {
   const c = CONTENIDO[idioma];
   const cfg = contactoActivo(idioma, env);
 
+  if (sinBarraFinal(rutaActual) === RUTA_DEMO) return <Demo />;
   // El aviso solo tiene página cuando el formulario que lo enlaza está activo.
   if (cfg && sinBarraFinal(rutaActual) === RUTA_AVISO) return <Privacidad />;
 

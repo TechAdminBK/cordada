@@ -1,0 +1,53 @@
+// Genera el archivo de la demo del panel a partir del mockup aprobado, sin retipear nada.
+//
+//   node scripts/generar-demo.mjs
+//
+// Lee docs/mockups/cordada-en-vivo-v7.html (autocontenido) y escribe public/demo/panel.html, que la
+// página /demo (src/Demo.tsx) muestra en un <iframe>. Va en un iframe y no dentro de React porque
+// trae su propio CSS global y su propio WebGL: mezclarlos con la landing rompería los dos.
+//
+// Cada cambio es un reemplazo que tiene que encontrar su texto exactamente una vez: si el mockup
+// cambia de forma, esto falla en vez de publicar un archivo a medio convertir.
+
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ORIGEN = join(RAIZ, 'docs', 'mockups', 'cordada-en-vivo-v7.html');
+export const SALIDA_DEMO = join(RAIZ, 'public', 'demo', 'panel.html');
+
+// El panel suelto no se indexa: la página con el mensaje y el CTA es /demo, y a ella apunta la canonical.
+const CABECERA = '<meta name="robots" content="noindex">\n<link rel="canonical" href="https://cordada.breakpoint.biz/demo">';
+
+const CAMBIOS = [
+  ['el título', /<title>Cordada en vivo · v7<\/title>/g, '<title>Panel de control de Cordada, demo</title>'],
+  // Una descripción interna para buscar el mockup: no le sirve a quien visita la demo.
+  ['la meta claude:search', /<meta name="claude:search" content="[^"]*">/g, CABECERA],
+  ['la nota al pie', /Mockup v7, con datos de ejemplo\./g, 'Demo con empresas y datos de ejemplo.'],
+];
+
+export function convertir(mockup) {
+  let out = mockup.replace(/\r\n/g, '\n');
+  for (const [que, re, nuevo] of CAMBIOS) {
+    const veces = (out.match(re) ?? []).length;
+    if (veces !== 1) throw new Error(`esperaba una vez ${que} en el mockup y hay ${veces}`);
+    out = out.replace(re, () => nuevo);
+  }
+  const resto = out.match(/mockup|\bv7\b/i);
+  if (resto) throw new Error(`quedó "${resto[0]}" en el archivo de la demo`);
+  return out;
+}
+
+// Devuelve el contenido sin escribirlo: lo usa el test que detecta si public/demo/panel.html quedó
+// desactualizado o alguien lo editó a mano.
+export function construirDemo() {
+  return convertir(readFileSync(ORIGEN, 'utf8'));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const html = construirDemo();
+  mkdirSync(dirname(SALIDA_DEMO), { recursive: true });
+  writeFileSync(SALIDA_DEMO, html);
+  console.log(`public/demo/panel.html: ${html.length} caracteres`);
+}

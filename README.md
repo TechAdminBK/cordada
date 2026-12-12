@@ -13,8 +13,9 @@ El marcado no se escribe a mano: **sale del diseño**.
 - `src/datos.ts` tiene las listas (ruta, compuerta, piezas, cifras, reglas), copiadas del componente del diseño.
 - `src/App.tsx` tiene lo único con estado: el brief y el chip elegido.
 
-El script agrega dos cosas al diseño: el enlace **Volver a Break Point** en el menú y en el pie, y una ranura en
-el lugar del botón **Empezar un proyecto** (que en el diseño trae un destino de relleno).
+El script agrega al diseño: el enlace **Volver a Break Point** en el menú y en el pie, el enlace **Demo** en el
+menú, el de la otra versión de idioma y una ranura en el lugar del botón **Empezar un
+proyecto** (que en el diseño trae un destino de relleno).
 
 ## Contacto
 
@@ -28,6 +29,21 @@ El formulario y `/privacidad` son **solo de la versión en español**: el aviso 
 en `/en` queda siempre el botón de respaldo. El candado es una sola función (`contactoActivo`, en `src/App.tsx`)
 que usan la app y el prerender. Con el formulario activo, el build escribe además `dist/privacidad/index.html`;
 apagado no la escribe y `/privacidad` responde 404.
+
+## Demo del panel
+
+`/demo` (`src/Demo.tsx`) muestra el panel de control navegable, con el mensaje «Navegando el panel de control de
+Cordada» y el botón **Empezar un proyecto**, que lleva a la sección de contacto de la landing. Está solo en español,
+como el panel, y el build la escribe siempre, con o sin formulario.
+
+El panel es `public/demo/panel.html` y tampoco se edita a mano: sale del mockup aprobado,
+`docs/mockups/cordada-en-vivo-v7.html`. Para regenerarlo:
+
+```bash
+node scripts/generar-demo.mjs
+```
+
+Falla si el mockup ya no trae alguno de los textos que reemplaza, y un test falla si el archivo quedó desactualizado.
 
 ## Cambiar la landing
 

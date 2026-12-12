@@ -3,10 +3,11 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import './generated/base.css';
 import './contacto.css';
+import './demo.css';
 
 const raiz = document.getElementById('root')!;
-// La ruta real del navegador: de ella salen el idioma y, con el formulario activo, la página del
-// aviso. El prerender le pasa a App la misma ruta (src/entry-server.tsx).
+// La ruta real del navegador: de ella salen el idioma, la página de la demo y, con el formulario
+// activo, la del aviso. El prerender le pasa a App la misma ruta (src/entry-server.tsx).
 const arbol = (
   <StrictMode>
     <App ruta={window.location.pathname} />

@@ -55,6 +55,10 @@ export function Landing({ t, idioma, accent, brief, onBrief, chips, route, gate,
                 {t("Reglas")}
               </a>
               {" "}
+              <a href="/demo" hrefLang="es" style={css({ color: "#4A4A46", textDecoration: "none" })}>
+                {t("Demo")}
+              </a>
+              {" "}
               <a href="https://breakpoint.biz" style={css({ color: "#4A4A46", textDecoration: "none" })}>
                 {t("Volver a Break Point")}
               </a>

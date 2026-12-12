@@ -8,7 +8,7 @@
 //   src/generated/base.css      el CSS global del diseño (keyframes, hovers, foco)
 //
 // Lo que este script agrega al diseño: el enlace de vuelta a Break Point y el de la otra versión de
-// idioma (encabezado y pie), el <main>, la clase que deja fija la cabecera, y la ranura de contacto
+// idioma (encabezado y pie), el enlace a la demo del panel (encabezado), el <main>, la clase que deja fija la cabecera, y la ranura de contacto
 // en el lugar del botón "Empezar un proyecto" (ver conContacto). Todo texto pasa por
 // t(), que en español devuelve lo mismo y en inglés lo busca en src/en.ts.
 // Los datos de las listas (ruta, compuerta, piezas, cifras, reglas) viven en src/datos.ts.
@@ -23,6 +23,9 @@ const SALIDA = join(RAIZ, 'src', 'generated');
 
 const BREAKPOINT = 'https://breakpoint.biz';
 const VOLVER_NAV = `<a href="${BREAKPOINT}" style="color: #4A4A46; text-decoration: none">Volver a Break Point</a>`;
+// El destino está solo en español (ver src/Demo.tsx): hreflang lo dice también desde /en. No lleva
+// lang porque el texto del enlace sí está en el idioma de cada página.
+const DEMO_NAV = `<a href="/demo" hreflang="es" style="color: #4A4A46; text-decoration: none">Demo</a>`;
 const VOLVER_PIE = `<a href="${BREAKPOINT}" style="color: #0F1020; font-weight: 600; text-decoration: none">Volver a Break Point</a>`;
 
 // El diseño deja el botón "Empezar un proyecto" con un destino de relleno. El destino real lo
@@ -172,6 +175,14 @@ export function conBreakPoint(cuerpo) {
   return out;
 }
 
+// La demo del panel va en el menú, entre "Reglas" y "Volver a Break Point". Se ubica por este
+// último, así que corre después de conBreakPoint y, si no, falla en vez de quedar en otro orden.
+export function conDemo(cuerpo) {
+  const veces = cuerpo.split(VOLVER_NAV).length - 1;
+  if (veces !== 1) throw new Error(`esperaba un enlace "Volver a Break Point" en el menú para sumar la demo y hay ${veces}`);
+  return cuerpo.replace(VOLVER_NAV, () => DEMO_NAV + '\n        ' + VOLVER_NAV);
+}
+
 // ── 3. Escribir ──────────────────────────────────────────────────────────────────────────────
 // El botón "Empezar un proyecto" del diseño trae un destino de relleno. En el marcado pasa a ser
 // una ranura ({contacto}): la app pone ahí el formulario de contacto o, si no está activo, este
@@ -216,10 +227,10 @@ export function conIdioma(cuerpo) {
 // diseño es inline, por eso la regla necesita !important.
 export const CLASE_PAGINA = 'cd-pagina';
 export const CLASE_CABECERA = 'cd-cabecera';
-// Medido el 24-nov-2026: en español el menú entra en una fila desde 1022 px de ancho de layout
-// (en inglés desde 940). El corte suma los 17 px de una barra de scroll clásica, porque la media
+// Medido el 12-dic-2026, ya con el enlace "Demo": en español el menú entra en una fila desde 1086 px
+// de ancho de layout (en inglés desde 976). Sin ese enlace, el 24-nov-2026 eran 1022. El corte suma los 17 px de una barra de scroll clásica, porque la media
 // query mira el ancho de la ventana con barra incluida.
-export const ANCHO_CABECERA_FIJA = 1040;
+export const ANCHO_CABECERA_FIJA = 1104;
 export const CSS_PAGINA = `.${CLASE_PAGINA}{overflow-x:hidden}@supports (overflow:clip){.${CLASE_PAGINA}{overflow-x:clip}}@media (max-width:${ANCHO_CABECERA_FIJA - 1}px){.${CLASE_CABECERA}{position:static !important}}`;
 export function conCabeceraFija(cuerpo) {
   const abre = cuerpo.slice(0, cuerpo.indexOf('>') + 1);
@@ -249,7 +260,7 @@ export function conMain(cuerpo) {
 // generado quedó desactualizado o alguien lo editó a mano.
 export function construir() {
   const { cuerpo: original, css } = partes(leerTemplate(readFileSync(ORIGEN, 'utf8')));
-  const { cuerpo, boton } = conContacto(conIdioma(conBreakPoint(original)));
+  const { cuerpo, boton } = conContacto(conIdioma(conDemo(conBreakPoint(original))));
   const jsx = aJsx(conCabeceraFija(conMain(cuerpo)));
   // El botón pasa por el mismo conversor que el resto: su texto también sale como t("...").
   const jsxBoton = aJsx(`<span>${boton}</span>`).split('\n').slice(1, -1).join('\n');

@@ -2,8 +2,9 @@
 // renderiza cada página y escribe el HTML con todo el texto dentro del #root, para que buscadores y
 // rastreadores de IA la lean sin ejecutar JavaScript. Sin esto el HTML inicial traía 0 palabras.
 //
-// Escribe dos páginas: / (español) y /en (inglés), cada una con su título, descripción, canonical,
-// imagen y los hreflang que las enlazan entre sí. Con el formulario de contacto activo escribe
+// Escribe siempre tres páginas. Las dos de la landing, / (español) y /en (inglés), cada una con su
+// título, descripción, canonical, imagen y los hreflang que las enlazan entre sí; y /demo, la del
+// panel navegable, solo en español y sin hreflang. Con el formulario de contacto activo escribe
 // además /privacidad (el aviso que el formulario enlaza); apagado no la escribe, y esa URL da 404.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -18,7 +19,7 @@ const ROOT_VACIO = '<div id="root"></div>';
 // Origen público del sitio; el mismo que usan index.html, sitemap.xml y robots.txt.
 export const URL_SITIO = 'https://cordada.breakpoint.biz';
 
-// Las páginas del sitio. index.html trae la cabecera de la versión en español; la de inglés se
+// Las dos versiones de la landing. index.html trae la cabecera de la versión en español; la de inglés se
 // arma reemplazando sobre esa plantilla. '/' va última porque pisa dist/index.html, la plantilla.
 export const PAGINAS = {
   '/en': {
@@ -53,13 +54,29 @@ export const PAGINA_AVISO = {
   sinAlternas: true,
 };
 
-const datosDe = (ruta) => (ruta === RUTA_AVISO ? PAGINA_AVISO : PAGINAS[ruta]);
+// La página de la demo. Se escribe siempre, pero no está en PAGINAS porque esas son las versiones de
+// idioma de la landing, enlazadas por hreflang, y la demo existe solo en español. dist/demo/ ya
+// trae el panel.html que Vite copió de public/: acá se agrega el index.html al lado.
+export const RUTA_DEMO = '/demo';
+export const PAGINA_DEMO = {
+  lang: 'es',
+  locale: 'es_AR',
+  title: 'Demo del panel de control — Cordada',
+  description: 'Navegá el panel de control de Cordada: pedidos que entran, la compuerta que los ordena y los agentes que los llevan hasta el producto. Demo con empresas y datos de ejemplo.',
+  imagen: '/og-cordada.png',
+  alt: 'Cordada — Tu agente entregó más código del que podés revisar.',
+  sinAlternas: true,
+};
+
+const SUELTAS = { [RUTA_AVISO]: PAGINA_AVISO, [RUTA_DEMO]: PAGINA_DEMO };
+const datosDe = (ruta) => SUELTAS[ruta] ?? PAGINAS[ruta];
 
 // Qué páginas escribe el prerender. La decisión del formulario no se toma acá: llega del mismo
 // candado que usa la app (formularioActivo, de src/entry-server.tsx), para que el HTML escrito y
 // lo que el navegador hidrata salgan de una sola respuesta. Solo un `true` explícito suma el aviso.
 export function rutasAEscribir(formularioActivo) {
-  return formularioActivo === true ? [RUTA_AVISO, ...Object.keys(PAGINAS)] : Object.keys(PAGINAS);
+  const siempre = [RUTA_DEMO, ...Object.keys(PAGINAS)];
+  return formularioActivo === true ? [RUTA_AVISO, ...siempre] : siempre;
 }
 
 export class ErrorPrerender extends Error {}
@@ -67,7 +84,7 @@ export class ErrorPrerender extends Error {}
 const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const urlDe = (ruta) => `${URL_SITIO}${ruta}`;
 
-// Los hreflang van en las dos páginas y son recíprocos; x-default apunta al español.
+// Los hreflang van en las dos páginas de la landing y son recíprocos; x-default apunta al español.
 export function hreflang() {
   return [
     `<link rel="alternate" hreflang="es" href="${urlDe('/')}" />`,

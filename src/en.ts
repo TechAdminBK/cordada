@@ -11,6 +11,7 @@ export const EN: Record<string, string> = {
   'Cómo funciona': 'How it works',
   Números: 'Numbers',
   Reglas: 'Rules',
+  Demo: 'Demo',
   'Volver a Break Point': 'Back to Break Point',
   'Empezar un proyecto': 'Start a project',
   'Desarrollo con agentes · control de entrega': 'Agent-driven development · delivery control',

@@ -163,12 +163,12 @@ describe('cabecera fija (C6)', () => {
     expect(tsx).toContain(`<header className="${CLASE_CABECERA}" style={css({ position: "sticky", top: "0"`);
   });
 
-  // C7: fija solo donde el menú entra en una fila. Medido el 24-nov-2026: en español entra desde
-  // 1022 px de layout (73 px de alto); por debajo se parte en dos o tres filas (hasta 177 px en 390).
-  // El corte es 1040 para cubrir una ventana con barra de scroll clásica (17 px).
+  // C7: fija solo donde el menú entra en una fila. Medido el 12-dic-2026, con el enlace "Demo":
+  // en español entra desde 1086 px de layout (73 px de alto) y por debajo se parte en dos o más filas.
+  // El corte es 1104 para cubrir una ventana con barra de scroll clásica (17 px).
   it('por debajo del ancho de escritorio la cabecera deja de ser fija, y la regla le gana al estilo en línea', () => {
     const { baseCss } = construir();
-    expect(ANCHO_CABECERA_FIJA).toBe(1040);
+    expect(ANCHO_CABECERA_FIJA).toBe(1104);
     expect(baseCss).toContain(`@media (max-width:${ANCHO_CABECERA_FIJA - 1}px){.${CLASE_CABECERA}{position:static !important}}`);
     expect(baseCss.split(CLASE_CABECERA).length - 1).toBe(1);
   });

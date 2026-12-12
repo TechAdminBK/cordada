@@ -8,9 +8,9 @@ import { join } from 'node:path';
 import { cleanup, render as montar, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error: módulo .mjs sin tipos; se prueba su comportamiento
-import { aJsx, conBreakPoint, conCabeceraFija, conIdioma, conMain, construir, leerTemplate, partes } from '../scripts/generar-landing.mjs';
+import { aJsx, conBreakPoint, conCabeceraFija, conDemo, conIdioma, conMain, construir, leerTemplate, partes } from '../scripts/generar-landing.mjs';
 // @ts-expect-error: módulo .mjs sin tipos; se prueba su comportamiento
-import { conCabecera, PAGINA_AVISO, PAGINAS, RUTA_AVISO, rutasAEscribir, URL_SITIO } from '../scripts/prerender.mjs';
+import { conCabecera, PAGINA_AVISO, PAGINAS, RUTA_AVISO, RUTA_DEMO, rutasAEscribir, URL_SITIO } from '../scripts/prerender.mjs';
 
 const RAIZ = join(__dirname, '..');
 const ENV = { VITE_SUPABASE_URL: 'https://proj.supabase.co', VITE_SUPABASE_ANON_KEY: 'anon-test' };
@@ -37,7 +37,7 @@ describe('(a) formulario apagado: la página es la misma que antes de la ranura'
     const cuerpoDe = (fn: string) => fn.slice(fn.indexOf('return (\n') + 'return (\n'.length, fn.lastIndexOf('\n  );'));
 
     const { cuerpo } = partes(leerTemplate(readFileSync(join(RAIZ, 'design/cordada-landing.html'), 'utf8')));
-    const conDestino: string = conIdioma(conBreakPoint(cuerpo)).replace('href="[ENLACE DE CONTACTO]"', `href="${RESPALDO}"`);
+    const conDestino: string = conIdioma(conDemo(conBreakPoint(cuerpo))).replace('href="[ENLACE DE CONTACTO]"', `href="${RESPALDO}"`);
     const antes = lineas(aJsx(conCabeceraFija(conMain(conDestino))));
 
     const { tsx } = construir() as { tsx: string };
@@ -173,9 +173,9 @@ describe('(c) formulario activo en español', () => {
 });
 
 describe('(d) el prerender escribe /privacidad solo con el formulario activo', () => {
-  it('rutasAEscribir: apagado, las dos páginas de siempre; activo, además el aviso', () => {
-    const base = Object.keys(PAGINAS);
-    expect(base).toEqual(['/en', '/']);
+  it('rutasAEscribir: apagado, las tres páginas de siempre (la demo y los dos idiomas); activo, además el aviso', () => {
+    expect(Object.keys(PAGINAS)).toEqual(['/en', '/']);
+    const base = [RUTA_DEMO, ...Object.keys(PAGINAS)];
     expect(rutasAEscribir(false)).toEqual(base);
     expect(rutasAEscribir(true)).toEqual([RUTA_AVISO, ...base]);
     // Solo un true explícito suma el aviso: una respuesta rara del build no publica texto legal.
@@ -227,8 +227,11 @@ describe('el HTML con el formulario apagado es el que está publicado', () => {
     // Actualizadas a propósito el 24-nov-2026 (C7): la cabecera sumó la clase `cd-cabecera`. Se
     // comprobó que quitando esa clase el HTML vuelve a las huellas anteriores (4edd049b891de338 y
     // b29b5ef04a8e8ce2), o sea que es la única diferencia.
-    ['/', '303f6cd45b67389a'],
-    ['/en', 'e76dad5b2678a441'],
+    // Actualizadas a propósito el 12-dic-2026: el menú sumó el enlace "Demo". Se comprobó que
+    // quitando ese enlace el HTML vuelve a las huellas anteriores (303f6cd45b67389a y
+    // e76dad5b2678a441), o sea que es la única diferencia.
+    ['/', 'ccf9829ae3cb5d55'],
+    ['/en', '969e8ced2aae185a'],
   ])('%s conserva su huella', async (ruta, huella) => {
     const { createHash } = await import('node:crypto');
     const { render } = await import('./entry-server');
