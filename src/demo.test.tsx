@@ -60,6 +60,12 @@ describe.each([
     expect([...vel.matchAll(/<button data-v="([^"]+)">([^<]+)</g)].map((m) => [m[1], m[2]]))
       .toEqual([['0.5', archivo === 'panel.html' ? '0,5×' : '0.5×'], ['1', '1×'], ['2', '2×'], ['3', '3×']]);
   });
+
+  it('elegir velocidad no reanuda una escena en pausa, y el modal también sigue la velocidad', () => {
+    expect(html).toContain('velB.forEach(b=>b.onclick=()=>setVel(+b.dataset.v));');
+    expect(html).toContain('const dt=paused?0:raw*vel;');
+    expect(html).toContain('fabTick(dt,raw*vel);');
+  });
 });
 
 describe('el logo del panel', () => {
