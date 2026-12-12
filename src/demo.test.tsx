@@ -42,14 +42,14 @@ describe('public/demo/panel.html sale del mockup aprobado', () => {
     expect(panel).not.toMatch(/mockup|\bv7\b|claude:search/i);
   });
 
-  // Medido en el navegador: con el nombre a la vista, «Comparar» lo pisa hasta 380 px y de 821 a 947.
+  // Medido en el navegador: con el nombre a la vista, «Comparar» lo pisa o le queda pegado hasta 389 px y de
+  // 821 a 939; en 390 y en 940 ya entra. Límites exactos: un píxel de más esconde el nombre sin motivo.
   it('donde no entra el nombre, el logo queda en sus barras y conserva el nombre para el lector de pantalla', () => {
     expect(panel).toContain('<p class="brand"><i></i><i></i><i></i><span>CORDADA</span></p>');
     const [, hasta, desde, fin, regla] = /@media\(max-width:(\d+)px\),\(min-width:(\d+)px\) and \(max-width:(\d+)px\)\{\.brand span\{([^}]*)\}\}/.exec(panel) ?? [];
-    expect(Number(hasta)).toBeGreaterThanOrEqual(380);
-    expect(Number(hasta)).toBeLessThan(390);
-    expect(Number(desde)).toBe(821);
-    expect(Number(fin)).toBeGreaterThanOrEqual(947);
+    expect([hasta, desde, fin]).toEqual(['389', '821', '939']);
+    // Sin esto el nombre se sale de su caja y vuelve a acercarse al botón entre 940 y 960 px.
+    expect(panel).toContain('.brand span{min-width:auto}@media');
     expect(regla).toMatch(/position:absolute.*clip-path:inset\(50%\)/);
     expect(regla).not.toMatch(/display|visibility/);
   });
