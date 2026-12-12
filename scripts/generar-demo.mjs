@@ -2,7 +2,7 @@
 //
 //   node scripts/generar-demo.mjs
 //
-// Lee docs/mockups/cordada-en-vivo-v7.html (autocontenido) y escribe public/demo/panel.html, que la
+// Lee docs/mockups/cordada-en-vivo-v8.html (autocontenido) y escribe public/demo/panel.html, que la
 // página /demo (src/Demo.tsx) muestra en un <iframe>. Va en un iframe y no dentro de React porque
 // trae su propio CSS global y su propio WebGL: mezclarlos con la landing rompería los dos.
 //
@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGEN = join(RAIZ, 'docs', 'mockups', 'cordada-en-vivo-v7.html');
+const ORIGEN = join(RAIZ, 'docs', 'mockups', 'cordada-en-vivo-v8.html');
 export const SALIDA_DEMO = join(RAIZ, 'public', 'demo', 'panel.html');
 
 // El panel suelto no se indexa: la página con el mensaje y el CTA es /demo, y a ella apunta la canonical.
@@ -30,11 +30,15 @@ const CABECERA = '<meta name="robots" content="noindex">\n<link rel="canonical" 
 // encogería y se saldría de su caja; como texto suelto no lo alcanzaba.
 const LOGO_ANGOSTO = '.brand span{min-width:auto}@media(max-width:389px),(min-width:821px) and (max-width:939px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}';
 
+// Lo que delataría que la demo es un mockup: la palabra o su versión, sea cual sea el número. No cuentan
+// como versión del mockup los trazos de un SVG (d="… v8 …") ni una versión con decimales, como las del producto (v2.4).
+const DELATA = /mockup|\bv\d+\b(?!\.\d)(?<!\sd="[^"]*)/i;
+
 const CAMBIOS = [
-  ['el título', /<title>Cordada en vivo · v7<\/title>/g, '<title>Panel de control de Cordada, demo</title>'],
+  ['el título', /<title>Cordada en vivo · v8<\/title>/g, '<title>Panel de control de Cordada, demo</title>'],
   // Una descripción interna para buscar el mockup: no le sirve a quien visita la demo.
   ['la meta claude:search', /<meta name="claude:search" content="[^"]*">/g, CABECERA],
-  ['la nota al pie', /Mockup v7, con datos de ejemplo\./g, 'Demo con empresas y datos de ejemplo.'],
+  ['la nota al pie', /Mockup v8, con datos de ejemplo\./g, 'Demo con empresas y datos de ejemplo.'],
   ['el nombre del logo', /<\/i>CORDADA<\/p>/g, '</i><span>CORDADA</span></p>'],
   ['el fin de los estilos', /(?<=@media\(max-height:660px\)\{#work\{display:none\}\}\n)<\/style>/g, `${LOGO_ANGOSTO}\n</style>`],
 ];
@@ -46,7 +50,7 @@ export function convertir(mockup) {
     if (veces !== 1) throw new Error(`esperaba una vez ${que} en el mockup y hay ${veces}`);
     out = out.replace(re, () => nuevo);
   }
-  const resto = out.match(/mockup|\bv7\b/i);
+  const resto = out.match(DELATA);
   if (resto) throw new Error(`quedó "${resto[0]}" en el archivo de la demo`);
   return out;
 }

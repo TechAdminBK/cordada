@@ -37,7 +37,7 @@ Cordada» y el botón **Empezar un proyecto**, que lleva a la sección de contac
 como el panel, y el build la escribe siempre, con o sin formulario.
 
 El panel es `public/demo/panel.html` y tampoco se edita a mano: sale del mockup aprobado,
-`docs/mockups/cordada-en-vivo-v7.html`. Para regenerarlo:
+`docs/mockups/cordada-en-vivo-v8.html`. Para regenerarlo:
 
 ```bash
 node scripts/generar-demo.mjs

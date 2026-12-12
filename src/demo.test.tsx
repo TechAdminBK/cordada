@@ -39,7 +39,14 @@ describe('public/demo/panel.html sale del mockup aprobado', () => {
     expect(panel).toContain('<meta name="robots" content="noindex">');
     expect(panel).toContain(`<link rel="canonical" href="${URL_SITIO}/demo">`);
     expect(panel).toContain('Demo con empresas y datos de ejemplo. Tocá un pedido');
-    expect(panel).not.toMatch(/mockup|\bv7\b|claude:search/i);
+    expect(panel).not.toMatch(/mockup|\bv\d+\b|claude:search/i);
+  });
+
+  // Pedido de Gustavo: las empresas de la demo van sin país; queda solo la cantidad.
+  it('no nombra ningún país y conserva cuántos son', () => {
+    const paises = ['Colombia', 'Estados Unidos', 'EE. UU.', 'México', 'Argentina', 'Chile', 'Brasil'];
+    expect(paises.filter((p) => panel.includes(p))).toEqual([]);
+    expect(panel).toContain('24 empresas en 6 países');
   });
 
   // Medido en el navegador: con el nombre a la vista, «Comparar» lo pisa o le queda pegado hasta 389 px y de
@@ -55,7 +62,7 @@ describe('public/demo/panel.html sale del mockup aprobado', () => {
   });
 
   it('falla, en vez de publicar a medias, si el mockup cambia de forma', () => {
-    const base = '<title>Cordada en vivo · v7</title><meta name="claude:search" content="x"><p>Mockup v7, con datos de ejemplo.</p><i></i>CORDADA</p>@media(max-height:660px){#work{display:none}}\n</style>';
+    const base = '<title>Cordada en vivo · v8</title><meta name="claude:search" content="x"><p>Mockup v8, con datos de ejemplo.</p><i></i>CORDADA</p>@media(max-height:660px){#work{display:none}}\n</style>';
     expect(() => convertir(base)).not.toThrow();
     expect(() => convertir(base.replace('en vivo', ''))).toThrow(/el título/);
     expect(() => convertir(base.replace('claude:search', 'otra'))).toThrow(/claude:search/);
@@ -63,6 +70,8 @@ describe('public/demo/panel.html sale del mockup aprobado', () => {
     expect(() => convertir(base.replace('CORDADA', 'OTRO'))).toThrow(/el nombre del logo/);
     expect(() => convertir(base.replace('660px', '700px'))).toThrow(/el fin de los estilos/);
     expect(() => convertir(`${base}<i>otro mockup</i>`)).toThrow(/quedó "mockup"/);
+    for (const v of ['v7', 'v8', 'v12']) expect(() => convertir(`${base}<i id="${v}">x</i>`)).toThrow(`quedó "${v}"`);
+    expect(() => convertir(`${base}<path d="M1 2 v8 h3"/><i>v2.4</i>`)).not.toThrow();
   });
 });
 
