@@ -42,12 +42,26 @@ describe('public/demo/panel.html sale del mockup aprobado', () => {
     expect(panel).not.toMatch(/mockup|\bv7\b|claude:search/i);
   });
 
+  // Medido en el navegador: con el nombre a la vista, «Comparar» lo pisa hasta 380 px y de 821 a 947.
+  it('donde no entra el nombre, el logo queda en sus barras y conserva el nombre para el lector de pantalla', () => {
+    expect(panel).toContain('<p class="brand"><i></i><i></i><i></i><span>CORDADA</span></p>');
+    const [, hasta, desde, fin, regla] = /@media\(max-width:(\d+)px\),\(min-width:(\d+)px\) and \(max-width:(\d+)px\)\{\.brand span\{([^}]*)\}\}/.exec(panel) ?? [];
+    expect(Number(hasta)).toBeGreaterThanOrEqual(380);
+    expect(Number(hasta)).toBeLessThan(390);
+    expect(Number(desde)).toBe(821);
+    expect(Number(fin)).toBeGreaterThanOrEqual(947);
+    expect(regla).toMatch(/position:absolute.*clip-path:inset\(50%\)/);
+    expect(regla).not.toMatch(/display|visibility/);
+  });
+
   it('falla, en vez de publicar a medias, si el mockup cambia de forma', () => {
-    const base = '<title>Cordada en vivo · v7</title><meta name="claude:search" content="x"><p>Mockup v7, con datos de ejemplo.</p>';
+    const base = '<title>Cordada en vivo · v7</title><meta name="claude:search" content="x"><p>Mockup v7, con datos de ejemplo.</p><i></i>CORDADA</p>@media(max-height:660px){#work{display:none}}\n</style>';
     expect(() => convertir(base)).not.toThrow();
     expect(() => convertir(base.replace('en vivo', ''))).toThrow(/el título/);
     expect(() => convertir(base.replace('claude:search', 'otra'))).toThrow(/claude:search/);
     expect(() => convertir(base.replace('con datos', 'sin datos'))).toThrow(/la nota al pie/);
+    expect(() => convertir(base.replace('CORDADA', 'OTRO'))).toThrow(/el nombre del logo/);
+    expect(() => convertir(base.replace('660px', '700px'))).toThrow(/el fin de los estilos/);
     expect(() => convertir(`${base}<i>otro mockup</i>`)).toThrow(/quedó "mockup"/);
   });
 });
@@ -60,7 +74,9 @@ describe('la página /demo', () => {
     expect(html).toContain('Demo con empresas y datos de ejemplo');
     expect(html).toContain('<a href="/" class="cd-demo__volver">');
     const principal = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
-    expect(principal).toMatch(/<iframe src="\/demo\/panel\.html" title="Panel de control de Cordada" allow="fullscreen" allowfullscreen=""/i);
+    expect(principal).toMatch(/<iframe src="\/demo\/panel\.html" title="Panel de control de Cordada" allow="fullscreen"><\/iframe>/);
+    // Con las dos formas a la vez el navegador avisa en la consola que una pisa a la otra.
+    expect(html).not.toMatch(/allowfullscreen/i);
   });
 
   it('su CTA es el botón del menú de la landing y lleva a una sección que existe en /', () => {

@@ -25,7 +25,7 @@ export function Demo() {
         <a href="/#empezar" className="cd-btn" style={BOTON}>{'Empezar un proyecto '}<span aria-hidden="true" style={PUNTO}></span></a>
       </header>
       <main className="cd-demo__panel">
-        <iframe src="/demo/panel.html" title="Panel de control de Cordada" allow="fullscreen" allowFullScreen />
+        <iframe src="/demo/panel.html" title="Panel de control de Cordada" allow="fullscreen" />
       </main>
     </div>
   );

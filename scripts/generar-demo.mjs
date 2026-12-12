@@ -20,11 +20,18 @@ export const SALIDA_DEMO = join(RAIZ, 'public', 'demo', 'panel.html');
 // El panel suelto no se indexa: la página con el mensaje y el CTA es /demo, y a ella apunta la canonical.
 const CABECERA = '<meta name="robots" content="noindex">\n<link rel="canonical" href="https://cordada.breakpoint.biz/demo">';
 
+// El botón «Comparar» pisaba el nombre del logo en dos tramos de ancho: hasta 380 px, y de 821 a 947,
+// donde los botones pasan a su texto largo. Ahí quedan a la vista solo las tres barras; el nombre se
+// recorta en vez de sacarse, así el lector de pantalla lo sigue leyendo (/demo ya lo muestra arriba).
+const LOGO_ANGOSTO = '@media(max-width:389px),(min-width:821px) and (max-width:959px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}';
+
 const CAMBIOS = [
   ['el título', /<title>Cordada en vivo · v7<\/title>/g, '<title>Panel de control de Cordada, demo</title>'],
   // Una descripción interna para buscar el mockup: no le sirve a quien visita la demo.
   ['la meta claude:search', /<meta name="claude:search" content="[^"]*">/g, CABECERA],
   ['la nota al pie', /Mockup v7, con datos de ejemplo\./g, 'Demo con empresas y datos de ejemplo.'],
+  ['el nombre del logo', /<\/i>CORDADA<\/p>/g, '</i><span>CORDADA</span></p>'],
+  ['el fin de los estilos', /(?<=@media\(max-height:660px\)\{#work\{display:none\}\}\n)<\/style>/g, `${LOGO_ANGOSTO}\n</style>`],
 ];
 
 export function convertir(mockup) {

@@ -155,6 +155,7 @@ footer{background:#fff;border-top:2px solid var(--ink);padding:12px clamp(16px,3
  h1{min-height:2em}
 }
 @media(max-height:660px){#work{display:none}}
+@media(max-width:389px),(min-width:821px) and (max-width:959px){.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -167,7 +168,7 @@ footer{background:#fff;border-top:2px solid var(--ink);padding:12px clamp(16px,3
 <div class="bt"><span id="emit">Emitir factura</span><span id="dev">Devolver</span></div></div>
 <main>
 <header>
-<p class="brand"><i></i><i></i><i></i>CORDADA</p>
+<p class="brand"><i></i><i></i><i></i><span>CORDADA</span></p>
 <button class="online" id="cliB" aria-expanded="false" aria-controls="cliP">24 empresas en 6 países</button>
 <div class="acts"><button id="comp">Comparar<span class="lg"> con una fábrica tradicional</span></button><button id="err"><span><span class="lg">Colar un </span>pedido confuso</span></button><button id="pause">Pausar</button><button id="full">Ampliar</button></div>
 </header>
