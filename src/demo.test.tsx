@@ -64,7 +64,7 @@ describe.each([
   it('elegir velocidad no reanuda una escena en pausa, y el modal también sigue la velocidad', () => {
     expect(html).toContain('velB.forEach(b=>b.onclick=()=>setVel(+b.dataset.v));');
     expect(html).toContain('const dt=paused?0:raw*vel;');
-    expect(html).toContain('fabTick(dt,raw*vel);');
+    expect(html).toContain('fabTick(dt,raw*(paused?1:vel));');
   });
 });
 

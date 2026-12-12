@@ -747,7 +747,7 @@ function frame(now){
   app.style.opacity=a;app.style.transform=`translate(${(p[0]*innerWidth).toFixed(1)}px,${((1-p[1])*innerHeight).toFixed(1)}px) perspective(1000px) rotateY(${(-yaw*46*(port?.2:1)).toFixed(2)}deg) rotateX(${(pit*12).toFixed(2)}deg) scale(${(z*pop*Math.max(.01,pz)*(.7+.3*a)).toFixed(3)})`;
   if(hold<.3&&dt&&rev>6)bill(T);app.classList.toggle('new2',fresh>0);$('ver').textContent='2.'+minor}
  picker=(x,y)=>pick(x,y,pr,PT);routeTick(dt);if(cmpOn){cmpTick(dt);if(!sized){requestAnimationFrame(frame);return}}
- if(cur>=0){fabTick(dt,raw*vel);if(age>.5&&!sized){requestAnimationFrame(frame);return}}
+ if(cur>=0){fabTick(dt,raw*(paused?1:vel));if(age>.5&&!sized){requestAnimationFrame(frame);return}}
  /* dibujo */
  gl.viewport(0,0,W,H);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
  gl.disable(gl.DEPTH_TEST);gl.useProgram(pBg.p);gl.uniform3f(pBg.u.disc,g[0]*W+(port?0:R),g[1]*H-(port?R:0),R);gl.uniform2f(pBg.u.res,W,H);gl.uniform1f(pBg.u.T,T);gl.uniform1f(pBg.u.un,un);gl.bindVertexArray(none);gl.drawArrays(gl.TRIANGLES,0,3);
