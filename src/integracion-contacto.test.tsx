@@ -233,8 +233,11 @@ describe('el HTML con el formulario apagado es el que está publicado', () => {
     // Actualizadas a propósito el 12-dic-2026: la solapa "Demo" perdió el hreflang y en /en va a /en/demo.
     // Se comprobó que con el enlace de antes el HTML vuelve a las huellas anteriores (ccf9829ae3cb5d55 y
     // 969e8ced2aae185a), o sea que es la única diferencia.
-    ['/', 'b29879f52b22d75f'],
-    ['/en', '5caf9bf89a612a95'],
+    // Actualizadas a propósito el 17-dic-2026: el pie sumó el enlace a Arcus. Se comprobó que
+    // quitando ese enlace el HTML vuelve a las huellas anteriores (b29879f52b22d75f y
+    // 5caf9bf89a612a95), o sea que es la única diferencia.
+    ['/', '77dc8565db4061d6'],
+    ['/en', 'e2b1e54b00c0bd2a'],
   ])('%s conserva su huella', async (ruta, huella) => {
     const { createHash } = await import('node:crypto');
     const { render } = await import('./entry-server');

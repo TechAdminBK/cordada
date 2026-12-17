@@ -8,7 +8,7 @@
 //   src/generated/base.css      el CSS global del diseño (keyframes, hovers, foco)
 //
 // Lo que este script agrega al diseño: el enlace de vuelta a Break Point y el de la otra versión de
-// idioma (encabezado y pie), el enlace a la demo del panel (encabezado), el <main>, la clase que deja fija la cabecera, y la ranura de contacto
+// idioma (encabezado y pie), el enlace a Arcus (pie), el enlace a la demo del panel (encabezado), el <main>, la clase que deja fija la cabecera, y la ranura de contacto
 // en el lugar del botón "Empezar un proyecto" (ver conContacto). Todo texto pasa por
 // t(), que en español devuelve lo mismo y en inglés lo busca en src/en.ts.
 // Los datos de las listas (ruta, compuerta, piezas, cifras, reglas) viven en src/datos.ts.
@@ -27,6 +27,10 @@ const VOLVER_NAV = `<a href="${BREAKPOINT}" style="color: #4A4A46; text-decorati
 // enlace no lleva hreflang.
 const DEMO_NAV = `<a href="{{demo}}" style="color: #4A4A46; text-decoration: none">Demo</a>`;
 const VOLVER_PIE = `<a href="${BREAKPOINT}" style="color: #0F1020; font-weight: 600; text-decoration: none">Volver a Break Point</a>`;
+// Arcus es sitio propio: el enlace del pie va sin nofollow ni target, para que Google lo cuente como
+// enlace entre sitios relacionados (pedido de Gustavo, 17-dic-2026, SEO). Mismo estilo que la vuelta.
+const ARCUS = 'https://arcus.breakpoint.biz';
+const ARCUS_PIE = `<a href="${ARCUS}" style="color: #0F1020; font-weight: 600; text-decoration: none">Arcus — control plane para IA multi-agente</a>`;
 
 // El diseño deja el botón "Empezar un proyecto" con un destino de relleno. El destino real lo
 // decide la app (src/App.tsx): el formulario propio o el enlace de respaldo.
@@ -164,14 +168,15 @@ export function aJsx(html) {
   return out.join('\n');
 }
 
-// El enlace a Break Point va como último enlace de texto del menú y como último ítem del pie.
+// El enlace a Break Point va como último enlace de texto del menú y como último ítem del pie, seguido
+// en el pie por el de Arcus.
 export function conBreakPoint(cuerpo) {
   const reglas = '<a href="#reglas" style="color: #4A4A46; text-decoration: none">Reglas</a>';
   if (!cuerpo.includes(reglas)) throw new Error('no encontré el enlace "Reglas" del menú');
   let out = cuerpo.replace(reglas, reglas + '\n        ' + VOLVER_NAV);
   const pie = out.lastIndexOf('</div>', out.indexOf('</footer>'));
   if (pie < 0) throw new Error('no encontré el cierre del pie');
-  out = out.slice(0, pie) + '  ' + VOLVER_PIE + '\n    ' + out.slice(pie);
+  out = out.slice(0, pie) + '  ' + VOLVER_PIE + '\n    ' + ARCUS_PIE + '\n    ' + out.slice(pie);
   return out;
 }
 

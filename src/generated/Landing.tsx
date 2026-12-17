@@ -694,6 +694,10 @@ export function Landing({ t, idioma, demo, accent, brief, onBrief, chips, route,
               {idioma.label}
             </a>
             {" "}
+            <a href="https://arcus.breakpoint.biz" style={css({ color: "#0F1020", fontWeight: "600", textDecoration: "none" })}>
+              {t("Arcus — control plane para IA multi-agente")}
+            </a>
+            {" "}
           </div>
           {" "}
         </footer>
