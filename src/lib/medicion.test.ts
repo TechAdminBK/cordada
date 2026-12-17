@@ -1,3 +1,6 @@
+// @vitest-environment node
+// Node y no jsdom: el test del define importa vite.config.ts, que carga vite y esbuild, y esbuild
+// no arranca bajo jsdom (su TextEncoder no devuelve un Uint8Array de Node). Lo demás es puro.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -118,6 +121,37 @@ describe('esProduccion', () => {
     [false, 'production', false],
   ])('build %s en Vercel %s: %s', (prod, entorno, esperado) => {
     expect(esProduccion(prod, entorno)).toBe(esperado);
+  });
+});
+
+// El entorno de Vercel llega al código solo por el define de vite.config.ts. Si ese define se
+// pierde, VITE_VERCEL_ENV queda vacío y la medición se apaga en producción sin que nada avise.
+describe('vite.config.ts pasa el entorno de Vercel', () => {
+  const definido = async (entorno: string | undefined) => {
+    const antes = process.env.VERCEL_ENV;
+    if (entorno === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = entorno;
+    try {
+      vi.resetModules();
+      const config = (await import('../../vite.config')).default as { define?: Record<string, unknown> };
+      return config.define?.['import.meta.env.VITE_VERCEL_ENV'];
+    } finally {
+      if (antes === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = antes;
+    }
+  };
+
+  it('en producción, "production"', async () => {
+    expect(await definido('production')).toBe('"production"');
+  });
+
+  it('en un preview, "preview", y no se mide', async () => {
+    expect(await definido('preview')).toBe('"preview"');
+    expect(esProduccion(true, 'preview')).toBe(false);
+  });
+
+  it('sin la variable (build local), vacío', async () => {
+    expect(await definido(undefined)).toBe('""');
   });
 });
 
