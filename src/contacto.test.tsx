@@ -34,19 +34,22 @@ describe('candado del aviso de privacidad', () => {
     expect(avisoListo({ aprobado: true, secciones: COMPLETO.slice(1) })).toBe(false);
     expect(avisoListo({ aprobado: true, secciones: [] })).toBe(false);
   });
-  it('el aviso real tiene versión y sus seis secciones', () => {
+  // Las seis obligatorias, en su orden, y desde `cordada-v2` la de medición del sitio al final.
+  it('el aviso real tiene versión, sus seis secciones obligatorias y la de medición', () => {
     expect(AVISO.version).toMatch(/^cordada-v\d+$/);
-    expect(AVISO.secciones.map(([t]) => t)).toEqual([...SECCIONES_OBLIGATORIAS]);
+    expect(AVISO.secciones.map(([t]) => t)).toEqual([...SECCIONES_OBLIGATORIAS, 'Medición del sitio']);
   });
 
   // Cada lead guarda la versión del aviso que la persona aceptó. Si el texto cambia y la versión
   // no, ese registro deja de decir qué aceptó. Cada versión publicada queda acá con la huella de
   // su texto: cambiar el texto obliga a subir la versión y sumar su línea, nunca a pisar una.
   // `cordada-v1` se aprobó el 24-nov-2026 con esta huella (antes de esa fecha era un borrador y se
-  // ajustó; ninguna fila de la base la tenía). Desde entonces está congelada.
+  // ajustó; ninguna fila de la base la tenía). Desde entonces está congelada. `cordada-v2`
+  // (17-dic-2026) suma la sección de medición del sitio.
   it('la versión identifica un texto y solo uno', () => {
     const HUELLAS: Record<string, string> = {
       'cordada-v1': 'f8bd3acd9c2684cb',
+      'cordada-v2': 'f31c8435948a8848',
     };
     const huella = createHash('sha256').update(JSON.stringify(AVISO.secciones)).digest('hex').slice(0, 16);
     expect(HUELLAS[AVISO.version], `falta registrar la huella de ${AVISO.version}`).toBe(huella);
