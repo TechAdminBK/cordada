@@ -19,7 +19,7 @@ export const AVISO = {
     ['Dónde se guardan', 'En la base de datos de contactos de Break Point, alojada en Supabase. Solo accede el equipo autorizado.'],
     ['Por cuánto tiempo', 'Mientras dure la consulta y después de cerrarla, salvo que pidas que los borremos.'],
     ['Tus derechos', 'Podés pedir acceso, corrección o borrado de tus datos escribiéndonos desde el formulario de contacto de la página de inicio de Cordada.'],
-    ['Medición del sitio', 'Contamos las visitas con Vercel Web Analytics, que no usa cookies y registra solo la página visitada, sin la dirección completa. Si la página falla, Sentry registra el error técnico, sin datos personales ni lo que escribís en el formulario.'],
+    ['Medición del sitio', 'Contamos las visitas con Vercel Web Analytics, que no usa cookies ni identifica a la persona: registra la página visitada (sin la consulta de la dirección), desde dónde se llegó y datos generales como país, navegador y tipo de dispositivo. Si la página falla, Sentry registra el error técnico (qué falló y en qué navegador), sin tu nombre, tu email ni lo que escribís en el formulario.'],
   ],
 } as const;
 

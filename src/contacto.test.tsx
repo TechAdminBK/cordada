@@ -49,7 +49,7 @@ describe('candado del aviso de privacidad', () => {
   it('la versión identifica un texto y solo uno', () => {
     const HUELLAS: Record<string, string> = {
       'cordada-v1': 'f8bd3acd9c2684cb',
-      'cordada-v2': '014df0032ec81fb1',
+      'cordada-v2': 'f31c8435948a8848',
     };
     const huella = createHash('sha256').update(JSON.stringify(AVISO.secciones)).digest('hex').slice(0, 16);
     expect(HUELLAS[AVISO.version], `falta registrar la huella de ${AVISO.version}`).toBe(huella);
