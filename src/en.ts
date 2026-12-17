@@ -13,6 +13,7 @@ export const EN: Record<string, string> = {
   Reglas: 'Rules',
   Demo: 'Demo',
   'Volver a Break Point': 'Back to Break Point',
+  'Arcus — control plane para IA multi-agente': 'Arcus — control plane for multi-agent AI',
   'Empezar un proyecto': 'Start a project',
   'Desarrollo con agentes · control de entrega': 'Agent-driven development · delivery control',
   'Tu agente entregó más código del que': 'Your agent shipped more code than',

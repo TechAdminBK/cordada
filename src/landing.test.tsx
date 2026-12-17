@@ -156,6 +156,20 @@ describe('render', () => {
     expect(html.match(/Volver a Break Point/g)).toHaveLength(2);
   });
 
+  // SEO: Arcus es sitio propio, así que el enlace va sin nofollow ni target y con un texto que
+  // describe el destino, en los dos idiomas.
+  it.each([
+    ['es', renderToString(<App />), 'Arcus — control plane para IA multi-agente'],
+    ['en', renderToString(<App lang="en" />), 'Arcus — control plane for multi-agent AI'],
+  ])('el pie en %s enlaza a Arcus una vez, sin nofollow ni target', (_lang, pagina, texto) => {
+    const enlaces = pagina.match(/<a [^>]*href="https:\/\/arcus\.breakpoint\.biz"[^>]*>[^<]*<\/a>/g) ?? [];
+    expect(enlaces).toHaveLength(1);
+    expect(enlaces[0]).not.toMatch(/rel=|target=/);
+    expect(enlaces[0]).toContain(`>${texto}</a>`);
+    const pie = pagina.slice(pagina.indexOf('<footer'));
+    expect(pie).toContain(enlaces[0]);
+  });
+
   it('el botón "Empezar un proyecto" lleva al formulario de contacto, no al relleno del diseño', () => {
     expect(html).not.toContain('ENLACE DE CONTACTO');
     expect(html.match(/href="https:\/\/www\.breakpoint\.biz\/#empecemos"/g)).toHaveLength(1);
