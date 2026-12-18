@@ -1,6 +1,6 @@
 # Cordada — Definición de la plataforma agéntica · v6
 
-**Versión:** v6 (reemplaza a v5) · **Fecha:** 17-dic-2026 · **Estado:** para aprobación de Gustavo
+**Versión:** v6 (reemplaza a v5) · **Fecha:** 17-dic-2026 · **Estado:** aprobada por Gustavo el 17-dic-2026 («Aprobada la v6»)
 **Origen:** sesión de definición del 17-dic-2026 (pedidos de Gustavo, citados en cada sección). v2 suma todo lo que v1 dejaba afuera, por pedido de Gustavo: «Agrega todo lo omitido». v3 suma el staging de ataque (sección 5.4): «Agregalo en v3». v4 suma el monitoreo de los agentes en Claude Code y Codex (sección 7.8) y responde la pregunta abierta 1. v5 suma la lista completa de hooks de monitoreo. v6 saca las trazas, que van en Arcus app: «Saca lo de trazas porque eso va arcus app»
 
 ---
