@@ -16,7 +16,7 @@ Pendiente de esta landing. Lo cerrado vive en `docs/CERRADO-cordada.md`; el deta
 
 ## Construcción de la plataforma (definición v9)
 
-Plan para construir lo que define `docs/definicion/plataforma-agentica-v9.md` (aprobada el 18-dic-2026). Siete olas en orden: ninguna arranca sin la anterior cerrada en producción. Cada ola se cierra con los criterios de la sección 10 de la definición que nombra, y lleva el ciclo de su nivel de riesgo. **Se puede vender desde la ola 2** («de la reunión a la definición aprobada, viéndolo en vivo»), así que las olas 3 a 6 se construyen con el primer cliente piloto ya adentro.
+Plan para construir lo que define `docs/definicion/plataforma-agentica-v9.md` (aprobada el 18-dic-2026). Gustavo aprobó este plan el 18-dic-2026: «Apruebo el plan». Siete olas en orden: ninguna arranca sin la anterior cerrada en producción. Cada ola se cierra con los criterios de la sección 10 de la definición que nombra, y lleva el ciclo de su nivel de riesgo. **Se puede vender desde la ola 2** («de la reunión a la definición aprobada, viéndolo en vivo»), así que las olas 3 a 6 se construyen con el primer cliente piloto ya adentro.
 
 **Supuestos (regla B):**
 - La plataforma es una app nueva, en un repo propio: `TechAdminBK/cordada-app`. Este repo sigue siendo solo la landing.
