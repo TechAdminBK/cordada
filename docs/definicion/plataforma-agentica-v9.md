@@ -273,9 +273,9 @@ lo justifique.
 ### 7.5 Costo, estimación y presupuesto
 
 - **Unidad de estimación y de cotización:** la cantidad de necesidades, por nivel, que hace falta
-  resolver para cada entregable. Se estima antes de la aprobación de la definición. Supuesto a
-  confirmar: los niveles son de complejidad (bajo, medio y alto), cada uno con su precio en la
-  tabla de Cordada.
+  resolver para cada entregable. Los niveles son de complejidad (bajo, medio y alto), y el valor
+  del entregable se estima a partir de cuántas necesidades tiene de cada nivel, con el precio de
+  cada nivel en la tabla de Cordada. Se estima antes de la aprobación de la definición.
 - **Consumo real medido por proyecto:** tokens por agente, infraestructura del sandbox y
   herramientas.
 - **Presupuesto con alertas** al 50%, 80% y 100%. Al 100% se frena lo no crítico y decide el
@@ -435,5 +435,5 @@ escrita en la sección donde aplica:
 | 6 | Unidad de estimación | «Cantidad de necesidades por nivel para realizar entregables» | 7.5 |
 | 7 | Pentest externo | Solo clientes regulados | 5.4 |
 
-Queda un supuesto a confirmar en 7.5: qué son los «niveles» de la estimación. Se tomó nivel de
-complejidad (bajo, medio y alto).
+Gustavo confirmó el 18-dic-2026 que los «niveles» de la respuesta 6 son de complejidad: «Sí,
+niveles de complejidad y en base a eso se estima el valor».
