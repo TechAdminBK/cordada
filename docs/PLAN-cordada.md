@@ -20,7 +20,6 @@ Pendiente de esta landing. Lo cerrado vive en `docs/CERRADO-cordada.md`; el deta
 
 ## Cables de Gustavo
 
-- **Aprobar la definición v10 de la plataforma agéntica** (`docs/definicion/plataforma-agentica-v10.md`, también como doc en Claude: https://claude.ai/artifact/AekUbGACFbSKmvikCdgZfz). Suma a la v9 cuatro controles: parada total, tope de costo por tarea, autonomía que crece con la confianza y calidad medida en continuo (7.5, 7.6, 9 y criterios 14 a 16). Mientras no se apruebe, la aprobada es la v9. El plan de construcción vive en Cordada App, y las olas 2 y 4 lo toman.
 - **(Opcional) Que Sentry no guarde la IP de quien ve un error:** en sentry.io, organización breakpoint-59 → Settings → Security & Privacy → «Prevent Storing of IP Addresses». El conector no puede cambiarlo. El aviso `cordada-v2` no promete nada sobre la IP, así que no bloquea; vale también para Arcus.
 - **Marcar como descartado el lead de prueba** «Prueba de envio (descartar)» (`prueba-cordada@example.com`, 24-nov-2026) en `arcus.breakpoint.biz/admin` → Leads. El panel no tiene forma de borrarlo (propuesta C8).
 

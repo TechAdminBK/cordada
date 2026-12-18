@@ -1,6 +1,6 @@
 # Cordada — Definición de la plataforma agéntica · v10
 
-**Versión:** v10 (reemplaza a v9) · **Fecha:** 18-dic-2026 · **Estado:** para aprobación de Gustavo (la v9 sigue siendo la aprobada)
+**Versión:** v10 (reemplaza a v9) · **Fecha:** 18-dic-2026 · **Estado:** aprobada por Gustavo el 18-dic-2026 («Apruebo la v10»); reemplaza a la v9 como versión vigente
 **Origen:** sesión de definición del 17-dic-2026 (pedidos de Gustavo, citados en cada sección). v2 suma todo lo que v1 dejaba afuera, por pedido de Gustavo: «Agrega todo lo omitido». v3 suma el staging de ataque (sección 5.4): «Agregalo en v3». v4 suma el monitoreo de los agentes en Claude Code y Codex (sección 7.8) y responde la pregunta abierta 1. v5 suma la lista completa de hooks de monitoreo. v6 saca las trazas, que van en Arcus app: «Saca lo de trazas porque eso va arcus app». v7 corrige y precisa el monitoreo (7.8) y el costo (7.5) con la investigación de «Arcus web 005». v8 pasa todo el monitoreo de los agentes a Arcus app: «Todo el monitoreo de la 7.8 a Arcus app». v9 incorpora las respuestas de Gustavo a las siete preguntas abiertas, del 18-dic-2026 (sección 11). v10 suma cuatro controles que faltaban frente al artículo «Agente o workflow ya no es la pregunta correcta» (Brian Montero, 17-dic-2026): parada total, tope de costo por tarea, autonomía que crece con la confianza y medición continua de la calidad de los agentes (7.5 y 7.6). Gustavo eligió sumarlos en una v10
 
 ---
